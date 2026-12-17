@@ -1,8 +1,8 @@
-package Builders;
+package model.Builders;
 
-import Enums.Gender;
-import Exceptions.ValidationException;
-import People.Person;
+import model.Enums.Gender;
+import model.Exceptions.ValidationException;
+import model.People.Person;
 
 import java.util.ArrayList;
 

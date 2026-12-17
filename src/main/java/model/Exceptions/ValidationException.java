@@ -1,7 +1,6 @@
-package Exceptions;
+package model.Exceptions;
 
 import java.util.ArrayList;
-import java.util.Map;
 
 public class ValidationException extends RuntimeException {
     private ArrayList<String> Errors;
