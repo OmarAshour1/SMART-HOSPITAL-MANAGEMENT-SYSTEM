@@ -1,4 +1,4 @@
-package PatientsFlow;
+package model.PatientsFlow;
 
 public class DoctorQueue {
 }
