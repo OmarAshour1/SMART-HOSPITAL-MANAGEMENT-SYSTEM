@@ -1,5 +1,6 @@
 package model.PatientsFlow;
 
+import model.Core.Department;
 import model.Enums.AppointmentStatus;
 import model.Exceptions.ValidationException;
 import model.People.Doctor;
@@ -91,8 +92,8 @@ public class Appointment {
         return Date;
     }
 
-    public Boolean cancleAppointment(Appointment appointment){
-        if(appointment==null)
+    public Boolean cancleAppointment(){
+        if(this==null)
             return false;
         this.timeSlot.unBook();
         this.status=AppointmentStatus.CANCELLED;
