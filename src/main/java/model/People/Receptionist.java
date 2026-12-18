@@ -1,6 +1,8 @@
 package model.People;
 
 import model.Enums.Gender;
+import model.PatientsFlow.Appointment;
+import model.PatientsFlow.TimeSlot;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -35,7 +37,7 @@ public class Receptionist extends Staff{
         return available;
     }
 
-    public Boolean makeAppointment(Patient p, String date ,TimeSlot ts , Doctor d){
+    public Boolean makeAppointment(Patient p, String date , TimeSlot ts , Doctor d){
         if(p == null)
             throw new IllegalArgumentException("Please verify the patient!");
         if(ts == null)
