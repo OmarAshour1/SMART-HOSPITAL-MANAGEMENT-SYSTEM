@@ -18,8 +18,6 @@ public class Appointment {
 
     private Patient patient;
 
-    private Department department;
-
     private Operations operation;
 
     private AppointmentStatus status;
@@ -75,10 +73,6 @@ public class Appointment {
         return operation;
     }
 
-    public Department getDepartment() {
-        return department;
-    }
-
     public Patient getPatient() {
         return patient;
     }
@@ -91,13 +85,9 @@ public class Appointment {
         return Date;
     }
 
-    public Boolean cancleAppointment(Appointment appointment){
-        if(appointment==null)
-            return false;
+    public void cancelAppointment(){
         this.timeSlot.unBook();
         this.status=AppointmentStatus.CANCELLED;
-
-        return true;
     }
 
 }

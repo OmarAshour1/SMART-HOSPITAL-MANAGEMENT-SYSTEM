@@ -5,55 +5,62 @@ import model.Enums.Gender;
 import model.People.Doctor;
 import model.People.Patient;
 
+import java.io.IOException;
 import java.lang.reflect.Array;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class AppointmentManager {
-    ArrayList<Appointment> appointments;
-    private ConnectAppointment connectionAppointments;
 
-    public AppointmentManager(String name, Gender gender, int age) {
-        connectionAppointments = new ConnectAppointment(LocalDate.now().toString());
-        appointments = connectionAppointments.read();
-    }
-
-    private ArrayList<Appointment> getDayAppointments(String day){
+    private ArrayList<Appointment> getDayAppointments(String day) throws IOException {
         return new ConnectAppointment(day).read();
     }
 
-    private void setDayAppointments(String day , ArrayList<Appointment> a){
+    private void setDayAppointments(String day , ArrayList<Appointment> a) throws IOException {
         new ConnectAppointment(day).write(a);
     }
 
-    public Boolean makeAppointment(Patient p, String date , TimeSlot ts , Doctor d){
+    public Boolean makeAppointment(TimeSlot ts, Operations o, Patient p, Doctor d, LocalDate date) throws IOException {
         if(p == null)
             throw new IllegalArgumentException("Please verify the patient!");
         if(ts == null)
             throw new IllegalArgumentException("verify the time slot!");
         if(d == null)
             throw new IllegalArgumentException("verify the doctor!");
+        if(o == null)
+            throw new IllegalArgumentException("verify the operation!");
+        if(date == null)
+            throw new IllegalArgumentException("verify the date given!");
 
         if(d.busy())return false;
         if(ts.taken())return false;
 
-        Appointment app = new Appointment(d , ts , date);
+        Appointment app = new Appointment(ts , o , p , d , date) ;
 
-        ArrayList<Appointment> a = getDayAppointments(date);
+        ArrayList<Appointment> a = getDayAppointments(date.toString());
         a.add(app);
-        setDayAppointments(date , a);
+        setDayAppointments(date.toString() , a);
 
         return true;
     }
 
-    public Boolean updateAppointment(Appointment app , LocalDate newDate , TimeSlot newTs){
+    public void updateAppointment(Appointment app , LocalDate newDate , TimeSlot newTs) throws IOException {
         ArrayList<Appointment> a = getDayAppointments(app.getDate().toString());
         ArrayList<Appointment> newA = getDayAppointments(newDate.toString());
+
         app.getTimeSlot().unBook();
         a.remove(app);
+
+        setDayAppointments(app.getDate().toString() , a);
+
         app.changeAppointment(newDate , newTs);
+        newA.add(app);
 
-
-
+        setDayAppointments(newDate.toString() , newA);
     }
+
+    public void closeAppointment(Appointment app){
+        app.cancelAppointment();
+    }
+
 }

@@ -46,6 +46,7 @@ public class ConnectAppointment {
                 }
                 return mapper.readValue(DataBase.toFile(), new TypeReference<ArrayList<Appointment>>() {});
         }
+
         public void write(ArrayList<Appointment>appointments)throws IOException{
 
                 Files.createDirectories(DataBase.getParent());
