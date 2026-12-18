@@ -26,6 +26,8 @@ public class Appointment {
 
     ArrayList<String>Errors;
 
+    public Appointment(){};
+
     public Appointment(TimeSlot timeSlot, Operations operation, Patient patient, Doctor doctor, LocalDate date) {
         if(timeSlot==null)
             Errors.add("TimeSlot");

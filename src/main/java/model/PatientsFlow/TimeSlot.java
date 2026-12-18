@@ -16,14 +16,19 @@ public class TimeSlot {
         this.End = end;
 
         this.Booked=false;
+
     }
 
     public Boolean book(){
         if(this.Booked==true)
             return false;
+
         this.Booked=true;
+
         return true;
+        
     }
+
     public Boolean Taken(){
         return this.Booked;
     }
