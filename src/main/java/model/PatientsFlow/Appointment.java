@@ -98,6 +98,4 @@ public class Appointment {
         return true;
     }
 
-
-
 }

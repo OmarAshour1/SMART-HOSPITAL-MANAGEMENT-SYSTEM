@@ -24,7 +24,7 @@ public class TimeSlot {
         this.Booked=true;
         return true;
     }
-    public Boolean Taken(){
+    public Boolean taken(){
         return this.Booked;
     }
 
