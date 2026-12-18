@@ -7,7 +7,6 @@ import java.util.ArrayList;
 
 public abstract class Staff extends Person{
 
-    private ArrayList<Permissions>permissions;
     private Boolean LogedIn;
     private double Salary;
     public Staff(String name, Gender gender, int age,double salary) {
@@ -16,4 +15,16 @@ public abstract class Staff extends Person{
         this.Salary=salary;
     }
 
+    public Boolean setSalary(double salary) {
+        if(salary<=0)
+            return false;
+        Salary = salary;
+
+        return true;
+    }
+
+
+    public void setLogedIn(Boolean logedIn) {
+        LogedIn = logedIn;
+    }
 }

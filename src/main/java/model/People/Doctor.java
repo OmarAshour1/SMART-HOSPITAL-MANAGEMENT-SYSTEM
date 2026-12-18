@@ -1,4 +1,79 @@
 package model.People;
 
-public class Doctor {
+import model.Core.Department;
+import model.Enums.Gender;
+import model.Enums.Permissions;
+import model.Exceptions.ValidationException;
+import model.PatientsFlow.DoctorQueue;
+import model.PatientsFlow.TimeSlot;
+
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.Queue;
+import java.util.function.ToIntBiFunction;
+
+public class Doctor extends Staff{
+
+    private  static ArrayList<Permissions>permissions;
+    private  int ID;
+    private static int count;
+    private Department department;
+    private ArrayList<TimeSlot> timeSlots;
+    private DoctorQueue patients;
+    private LocalTime start;
+    private LocalTime end;
+    private Patient current;
+    public Doctor(String name, Gender gender, int age, double salary,
+                   LocalTime start,LocalTime end, Department department) {
+        super(name, gender, age, salary);
+        count++;
+        this.ID =count;
+
+        this.department = department;
+
+        for(int i = 0; i<end.getHour()-start.getHour() ; ++i){
+            this.timeSlots.add(new TimeSlot(false,start,start.plusHours(1)));
+            start=start.plusHours(1);
+        }
+    }
+
+    public static ArrayList<Permissions> getPermissions() {
+        return permissions;
+    }
+
+    public LocalTime getEnd() {
+        return end;
+    }
+
+    public LocalTime getStart() {
+        return start;
+    }
+
+    public DoctorQueue getPatients() {
+        return patients;
+    }
+
+    public ArrayList<TimeSlot> getTimeSlots() {
+        return timeSlots;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public static int getCount() {
+        return count;
+    }
+
+    public int getID() {
+        return ID;
+    }
+
+    public Boolean completeVisit(Map<String, Double>measurements,String Diagnosis,
+                                 String notes,ArrayList<Precription>prescriptions,ArrayList<Operation>operations){
+
+        patient.updateStatus()
+
+    }
 }
