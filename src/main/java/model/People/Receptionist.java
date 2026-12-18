@@ -1,5 +1,6 @@
 package model.People;
 
+import model.Connections.ConnectAppointment;
 import model.Enums.Gender;
 import model.PatientsFlow.Appointment;
 import model.PatientsFlow.TimeSlot;
@@ -10,20 +11,20 @@ import java.util.ArrayList;
 public class Receptionist extends Staff{
 
     ArrayList<Appointment> appointments;
-    private ConnectionAppointments connectionAppointments;
+    private ConnectAppointment connectionAppointments;
 
     public Receptionist(String name, Gender gender, int age) {
         super(name, gender, age);
-        connectionAppointments = new ConnectionAppointments(LocalDate.now().toString());
+        connectionAppointments = new ConnectAppointment(LocalDate.now().toString());
         appointments = connectionAppointments.read();
     }
 
     private ArrayList<Appointment> getDayAppointments(String day){
-        return new ConnectionAppointments(day).read();
+        return new ConnectAppointment(day).read();
     }
 
     private void setDayAppointments(String day , ArrayList<Appointment> a){
-        new ConnectionAppointments(day).write(a);
+        new ConnectAppointment(day).write(a);
     }
 
     public ArrayList<TimeSlot> getAvailableTimeOFDoctor(Doctor d){
