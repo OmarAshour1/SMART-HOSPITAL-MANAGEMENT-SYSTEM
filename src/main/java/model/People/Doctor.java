@@ -1,6 +1,7 @@
 package model.People;
 
 import model.Core.Department;
+import model.Core.Prescription;
 import model.Enums.Gender;
 import model.Enums.Permissions;
 import model.Exceptions.ValidationException;
@@ -70,10 +71,14 @@ public class Doctor extends Staff{
         return ID;
     }
 
-    public Boolean completeVisit(Map<String, Double>measurements,String Diagnosis,
-                                 String notes,ArrayList<Precription>prescriptions,ArrayList<Operation>operations){
+    public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
+                                 String notes, ArrayList<Prescription>prescriptions, ArrayList<Operation>operations){
 
-        patient.updateStatus()
+        //patient.updateStatus() //  Aslam must contain the map of measurements and all this updated;
 
+        //Pharamcy.updatestock(prescriptions) // yassin must loop to all the prescriptions and update it using update
+        //stock method in the prescription class now the question we make the pharmacist as attribute or make it as static method but it bad
+
+        return true;
     }
 }
