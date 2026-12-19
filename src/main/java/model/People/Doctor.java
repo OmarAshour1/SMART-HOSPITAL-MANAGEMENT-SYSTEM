@@ -18,7 +18,6 @@ public class Doctor extends Staff{
     private  static ArrayList<Permissions>permissions;
     private  int ID;
     private static int count;
-    private Department department;
     private ArrayList<TimeSlot> timeSlots;
     private DoctorQueue patients;
     private LocalTime start;
@@ -26,14 +25,10 @@ public class Doctor extends Staff{
     private Patient current;
     private Boolean Active;
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end, Department department) {
+                   LocalTime start,LocalTime end) {
         super(name, gender, age, salary);
         count++;
         this.ID =count;
-        if(department==null)
-            Errors.add("Department");
-        else
-            this.department = department;
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
 
@@ -65,9 +60,7 @@ public class Doctor extends Staff{
         return timeSlots;
     }
 
-    public Department getDepartment() {
-        return department;
-    }
+
 
     public static int getCount() {
         return count;

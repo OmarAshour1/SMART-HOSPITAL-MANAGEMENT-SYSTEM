@@ -23,7 +23,6 @@ public class Department {
         return true;
     }
 
-
     public String getName() {
         return Name;
     }
