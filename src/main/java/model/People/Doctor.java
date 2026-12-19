@@ -26,18 +26,25 @@ public class Doctor extends Staff{
     private LocalTime start;
     private LocalTime end;
     private Patient current;
+    private Boolean Active;
     public Doctor(String name, Gender gender, int age, double salary,
                    LocalTime start,LocalTime end, Department department) {
         super(name, gender, age, salary);
         count++;
         this.ID =count;
-
-        this.department = department;
+        if(department==null)
+            Errors.add("Department");
+        else
+            this.department = department;
+        if(!Errors.isEmpty())
+            throw new ValidationException(Errors);
 
         for(int i = 0; i<end.getHour()-start.getHour() ; ++i){
             this.timeSlots.add(new TimeSlot(false,start,start.plusHours(1)));
             start=start.plusHours(1);
         }
+
+        this.Active=true;
     }
 
     public static ArrayList<Permissions> getPermissions() {
@@ -72,6 +79,14 @@ public class Doctor extends Staff{
         return ID;
     }
 
+    public Boolean getStatus(){
+        return this.Active;
+    }
+
+    public void changeActive(Boolean active){
+        this.Active=active;
+    }
+
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
                                  String notes, ArrayList<Prescription>prescriptions, ArrayList<Operation>operations){
 
@@ -82,4 +97,5 @@ public class Doctor extends Staff{
 
         return true;
     }
+
 }

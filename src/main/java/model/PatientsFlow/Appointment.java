@@ -70,7 +70,7 @@ public class Appointment {
         return status;
     }
 
-    public Operations getOperation() {
+    public Operation getOperation() {
         return operation;
     }
 
