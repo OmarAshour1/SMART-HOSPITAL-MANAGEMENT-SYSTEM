@@ -1,60 +1,49 @@
 package model.People;
 
+import model.Builders.PatientBuilder;
+import model.Connections.ConnectAppointment;
+import model.Connections.ConnectFreeTimeSlots;
+import model.Connections.ConnectPatient;
+import model.Core.Operation;
 import model.Enums.Gender;
+import model.Enums.OperationsNames;
 import model.PatientsFlow.Appointment;
+import model.PatientsFlow.AppointmentManager;
+import model.PatientsFlow.DoctorQueue;
 import model.PatientsFlow.TimeSlot;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Map;
 
 public class Receptionist extends Staff{
 
-    ArrayList<Appointment> appointments;
-    private ConnectionAppointments connectionAppointments;
+    private AppointmentManager appointmentManager;
 
-    public Receptionist(String name, Gender gender, int age) {
-        super(name, gender, age);
-        connectionAppointments = new ConnectionAppointments(LocalDate.now().toString());
-        appointments = connectionAppointments.read();
+    public Receptionist(String name, Gender gender, int age, double salary) {
+        super(name, gender, age, salary);
+        appointmentManager = new AppointmentManager();
     }
 
-    private ArrayList<Appointment> getDayAppointments(String day){
-        return new ConnectionAppointments(day).read();
+    private Patient getPatientFromDatabase(String patientID) throws IOException {
+        return new ConnectPatient(patientID).read();
     }
 
-    private void setDayAppointments(String day , ArrayList<Appointment> a){
-        new ConnectionAppointments(day).write(a);
+    private void setPatientToDatabase(Patient p){
+        new ConnectPatient(p.getPatienID() , p);
     }
 
-    public ArrayList<TimeSlot> getAvailableTimeOFDoctor(Doctor d){
-        if(d == null)
-            throw new IllegalArgumentException("verify the doctor!");
-        ArrayList<TimeSlot> t = d.getTimeSLots();
-        ArrayList<TimeSlot> available = new ArrayList<>();
-        for(TimeSlot time: t){
-            if(!time.taken())available.add(time);
+    public Patient creatNewPatient(int attributes){ // Patient class is not done yet , just simulating
+        return new PatientBuilder().build(); // set values before building
+    }
+
+    public Boolean makeNewAppointment(TimeSlot ts, OperationsNames opName, String patientID, Doctor d, LocalDate date) throws IOException {
+        Operation o = new Operation(opName);
+        Patient p = getPatientFromDatabase(patientID);//patients in GUI are selected from a dropbox menu , so no need to validate
+        if(appointmentManager.makeAppointment(ts , o , p , d , date)){
+            return true;
         }
-        return available;
+        return false;
     }
-
-    public Boolean makeAppointment(Patient p, String date , TimeSlot ts , Doctor d){
-        if(p == null)
-            throw new IllegalArgumentException("Please verify the patient!");
-        if(ts == null)
-            throw new IllegalArgumentException("verify the time slot!");
-        if(d == null)
-            throw new IllegalArgumentException("verify the doctor!");
-
-        if(d.busy())return false;
-        if(ts.taken())return false;
-
-        Appointment app = new Appointment(d , ts , date);
-
-        ArrayList<Appointment> a = getDayAppointments(date);
-        a.add(app);
-        setDayAppointments(date , a);
-
-        return true;
-    }
-
 }

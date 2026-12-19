@@ -13,43 +13,18 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 
 
-public class ConnectAppointment {
-
-        private  Path DataBase;
-        private final ObjectMapper mapper;
+public class ConnectAppointment extends Connection<ArrayList<Appointment>> {
 
 
-        public ConnectAppointment  (String s) throws IOException{
+        public ConnectAppointment  (String AppointmentsDay) throws IOException{
 
-                Path path;
-
-                path =Path.of("data","Appointment");
-
-                this.DataBase=path.resolve(s);
-
-                this.mapper = new ObjectMapper()
-                        .registerModule(new JavaTimeModule())
-                        .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                        .enable(SerializationFeature.INDENT_OUTPUT)
-                        .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-
-                if(Files.notExists(DataBase)){
-                        write(new ArrayList<>());
-                }
+                super(Path.of("data", "Appointments"), AppointmentsDay + ".jason",
+                        new TypeReference<ArrayList<Appointment>>() {
+                });
 
         }
 
-        public ArrayList<Appointment> read() throws IOException {
-
-                if (Files.notExists(DataBase) || Files.size(DataBase) == 0) {
-                        return new ArrayList<Appointment>();
-                }
-                return mapper.readValue(DataBase.toFile(), new TypeReference<ArrayList<Appointment>>() {});
-        }
-        public void write(ArrayList<Appointment>appointments)throws IOException{
-
-                Files.createDirectories(DataBase.getParent());
-
-                mapper.writerFor(new TypeReference<ArrayList<Appointment>>(){}).writeValue(this.DataBase.toFile(),appointments);
-        }
+        protected  ArrayList<Appointment> defaultValue(){
+                return new ArrayList<Appointment>();
+        };
 }

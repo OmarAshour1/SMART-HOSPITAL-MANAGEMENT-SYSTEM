@@ -12,7 +12,10 @@ public abstract class Staff extends Person{
     public Staff(String name, Gender gender, int age,double salary) {
         super(name, gender, age);
         this.LogedIn=false;
-        this.Salary=salary;
+        if(Salary<=0)
+            Errors.add("Salary");
+        else
+            this.Salary=salary;
     }
 
     public Boolean setSalary(double salary) {

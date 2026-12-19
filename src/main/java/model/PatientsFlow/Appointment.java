@@ -1,6 +1,6 @@
 package model.PatientsFlow;
 
-import model.Core.Department;
+import model.Core.Operation;
 import model.Enums.AppointmentStatus;
 import model.Exceptions.ValidationException;
 import model.People.Doctor;
@@ -19,9 +19,7 @@ public class Appointment {
 
     private Patient patient;
 
-    private Department department;
-
-    private Operations operation;
+    private Operation operation;
 
     private AppointmentStatus status;
 
@@ -29,7 +27,7 @@ public class Appointment {
 
     public Appointment(){};
 
-    public Appointment(TimeSlot timeSlot, Operations operation, Patient patient, Doctor doctor, LocalDate date) {
+    public Appointment(TimeSlot timeSlot, Operation operation, Patient patient, Doctor doctor, LocalDate date) {
         if(timeSlot==null)
             Errors.add("TimeSlot");
         else{
@@ -72,12 +70,8 @@ public class Appointment {
         return status;
     }
 
-    public Operations getOperation() {
+    public Operation getOperation() {
         return operation;
-    }
-
-    public Department getDepartment() {
-        return department;
     }
 
     public Patient getPatient() {
@@ -92,15 +86,9 @@ public class Appointment {
         return Date;
     }
 
-    public Boolean cancleAppointment(){
-        if(this==null)
-            return false;
+    public void cancelAppointment(){
         this.timeSlot.unBook();
         this.status=AppointmentStatus.CANCELLED;
-
-        return true;
     }
-
-
 
 }
