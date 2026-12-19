@@ -2,7 +2,7 @@ package model.People;
 
 import model.Core.Department;
 import model.Core.Operation;
-import model.Core.Prescription;
+import model.Core.Medication;
 import model.Enums.Gender;
 import model.Enums.Permissions;
 import model.Exceptions.ValidationException;
@@ -12,8 +12,6 @@ import model.PatientsFlow.TimeSlot;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Map;
-import java.util.Queue;
-import java.util.function.ToIntBiFunction;
 
 public class Doctor extends Staff{
 
@@ -88,7 +86,7 @@ public class Doctor extends Staff{
     }
 
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
-                                 String notes, ArrayList<Prescription>prescriptions, ArrayList<Operation>operations){
+                                 String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
 
         //patient.updateStatus() //  Aslam must contain the map of measurements and all this updated;
 
