@@ -1,21 +1,17 @@
 package model.People;
 
 import model.Builders.PatientBuilder;
-import model.Connections.ConnectAppointment;
-import model.Connections.ConnectFreeTimeSlots;
 import model.Connections.ConnectPatient;
 import model.Core.Operation;
 import model.Enums.Gender;
 import model.Enums.OperationsNames;
 import model.PatientsFlow.Appointment;
 import model.PatientsFlow.AppointmentManager;
-import model.PatientsFlow.DoctorQueue;
 import model.PatientsFlow.TimeSlot;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Map;
 
 public class Receptionist extends Staff{
 
@@ -31,11 +27,16 @@ public class Receptionist extends Staff{
     }
 
     private void setPatientToDatabase(Patient p){
-        new ConnectPatient(p.getPatienID() , p);
+        new ConnectPatient(Integer.toString(p.getPatientID()), p);
     }
 
-    public Patient creatNewPatient(int attributes){ // Patient class is not done yet , just simulating
-        return new PatientBuilder().build(); // set values before building
+    public void createNewPatient(int attributes){ // Patient class is not done yet , just simulating
+        Patient p = new PatientBuilder().build(); // set values before building
+        setPatientToDatabase(p);
+    }
+
+    public ArrayList<TimeSlot> getFreeTimeSlotsForDoctor(LocalDate date , String ID) throws IOException {
+        return appointmentManager.getFreeDoctorSlot(date , ID);
     }
 
     public Boolean makeNewAppointment(TimeSlot ts, OperationsNames opName, String patientID, Doctor d, LocalDate date) throws IOException {
@@ -46,4 +47,18 @@ public class Receptionist extends Staff{
         }
         return false;
     }
+
+    public void editAppointment(LocalDate date , int appID , LocalDate newDate , TimeSlot newTs) throws IOException {
+        Appointment app = appointmentManager.searchApp(date,appID);
+        if(app == null) throw new IllegalArgumentException("Appointment doesn't exist!");
+        appointmentManager.updateAppointment(app , newDate , newTs);
+    }
+
+    public void unbookAppointment(LocalDate date , int appID) throws IOException {
+        Appointment app = appointmentManager.searchApp(date,appID);
+        if(app == null) throw new IllegalArgumentException("Appointment doesn't exist!");
+        appointmentManager.closeAppointment(app);
+    }
+
+
 }

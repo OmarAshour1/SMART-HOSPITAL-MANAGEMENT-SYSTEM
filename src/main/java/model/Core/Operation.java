@@ -16,6 +16,10 @@ public class Operation implements Priceable {
             price = 360.0;
     }
 
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
     public double cost(int quantity){
         return price;
     }
