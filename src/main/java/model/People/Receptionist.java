@@ -19,4 +19,8 @@ public class Receptionist extends Staff{
         super(name, gender, age, salary);
         appointmentManager = new AppointmentManager();
     }
+
+    public AppointmentManager getAppointmentManager() {
+        return appointmentManager;
+    }
 }
