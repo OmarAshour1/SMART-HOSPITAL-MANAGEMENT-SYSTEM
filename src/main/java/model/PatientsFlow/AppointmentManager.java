@@ -96,7 +96,7 @@ public class AppointmentManager {
         ArrayList<TimeSlot> t = m.get(Integer.toString(app.getDoctor().getID()));
         t.add(app.getTimeSlot());
 
-        a.remove(Integer.toString(app.getID()));
+        a.remove(Integer.toString(app.getId()));
 
         setDayAppointments(app.getDate() , a);
         setFreeSlots(app.getDate() , m);
@@ -104,7 +104,7 @@ public class AppointmentManager {
         Map<String , Appointment> newA = getDayAppointments(newDate);
         int id = getMaxIdInDay(newA) + 1;
 
-        app.setID(id);
+        app.setId(id);
         app.changeAppointment(newDate , newTs);
         newA.put(Integer.toString(id) , app);
 
@@ -121,7 +121,7 @@ public class AppointmentManager {
         Map<String , ArrayList<TimeSlot>> m = getFreeSlots(app.getDate());
         ArrayList<TimeSlot> t = m.get(Integer.toString(app.getDoctor().getID()));
         t.add(app.getTimeSlot());
-        a.remove(Integer.toString(app.getID()));
+        a.remove(Integer.toString(app.getId()));
         setDayAppointments(app.getDate() , a);
         setFreeSlots(app.getDate() , m);
         app.cancelAppointment();

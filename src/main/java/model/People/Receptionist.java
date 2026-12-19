@@ -60,5 +60,4 @@ public class Receptionist extends Staff{
         appointmentManager.closeAppointment(app);
     }
 
-
 }
