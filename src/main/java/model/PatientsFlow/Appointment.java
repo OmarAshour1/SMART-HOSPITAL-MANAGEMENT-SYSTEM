@@ -25,9 +25,11 @@ public class Appointment {
 
     ArrayList<String>Errors;
 
+    private int id;
+
     public Appointment(){};
 
-    public Appointment(TimeSlot timeSlot, Operation operation, Patient patient, Doctor doctor, LocalDate date) {
+    public Appointment(TimeSlot timeSlot, Operation operation, Patient patient, Doctor doctor, LocalDate date,int id) {
         if(timeSlot==null)
             Errors.add("TimeSlot");
         else{
@@ -53,6 +55,7 @@ public class Appointment {
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
         this.status=AppointmentStatus.SCHEDULED;
+        this.id=id;
     }
 
     public Boolean changeAppointment (LocalDate date,TimeSlot timeSlot){

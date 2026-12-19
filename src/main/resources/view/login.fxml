@@ -1,14 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<HBox prefHeight="620" prefWidth="960" stylesheets="@../Style/Style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
 
-</AnchorPane>
+    <VBox alignment="CENTER_LEFT" prefWidth="410" spacing="22" styleClass="login-left">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <StackPane style="-fx-background-color: rgba(255,255,255,0.22); -fx-background-radius: 12; -fx-min-width: 44; -fx-min-height: 44;">
+                <Label style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;" text="+" />
+            </StackPane>
+            <VBox spacing="2">
+                <Label style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;" text="CareFlow" />
+                <Label style="-fx-text-fill: #EEF3E8; -fx-font-size: 11px; -fx-font-weight: bold;" text="HOSPITAL SYSTEM" />
+            </VBox>
+        </HBox>
+        <Label style="-fx-text-fill: white; -fx-font-size: 32px; -fx-font-weight: bold;" text="Smart Hospital&#10;Management" />
+    </VBox>
+
+    <VBox alignment="CENTER_LEFT" spacing="16" styleClass="login-right" HBox.hgrow="ALWAYS">
+        <Label styleClass="page-title" text="Sign In" />
+
+        <FlowPane hgap="10" vgap="10" />
+
+        <Separator />
+
+        <VBox spacing="6">
+            <Label style="-fx-font-weight: bold;" text="Username" />
+            <TextField promptText="Enter username" />
+        </VBox>
+        <VBox spacing="6">
+            <Label style="-fx-font-weight: bold;" text="Password" />
+            <PasswordField promptText="Enter password" />
+        </VBox>
+        <VBox spacing="6">
+            <Label style="-fx-font-weight: bold;" text="Role" />
+            <ComboBox maxWidth="1.7976931348623157E308" />
+        </VBox>
+
+        <Label style="-fx-text-fill: #B71C1C; -fx-font-size: 12.5px;" visible="false" />
+        <Button maxWidth="1.7976931348623157E308" styleClass="btn-primary" text="Sign In to CareFlow" />
+    </VBox>
+</HBox>
