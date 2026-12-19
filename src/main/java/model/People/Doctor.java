@@ -2,7 +2,7 @@ package model.People;
 
 import model.Core.Department;
 import model.Core.Operation;
-import model.Core.Prescription;
+import model.Core.Medication;
 import model.Enums.Gender;
 import model.Enums.Permissions;
 import model.Exceptions.ValidationException;
@@ -12,15 +12,12 @@ import model.PatientsFlow.TimeSlot;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Map;
-import java.util.Queue;
-import java.util.function.ToIntBiFunction;
 
 public class Doctor extends Staff{
 
     private  static ArrayList<Permissions>permissions;
     private  int ID;
     private static int count;
-    private Department department;
     private ArrayList<TimeSlot> timeSlots;
     private DoctorQueue patients;
     private LocalTime start;
@@ -28,14 +25,10 @@ public class Doctor extends Staff{
     private Patient current;
     private Boolean Active;
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end, Department department) {
+                   LocalTime start,LocalTime end) {
         super(name, gender, age, salary);
         count++;
         this.ID =count;
-        if(department==null)
-            Errors.add("Department");
-        else
-            this.department = department;
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
 
@@ -67,9 +60,7 @@ public class Doctor extends Staff{
         return timeSlots;
     }
 
-    public Department getDepartment() {
-        return department;
-    }
+
 
     public static int getCount() {
         return count;
@@ -86,9 +77,9 @@ public class Doctor extends Staff{
     public void changeActive(Boolean active){
         this.Active=active;
     }
-
+    // we should sent the history object
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
-                                 String notes, ArrayList<Prescription>prescriptions, ArrayList<Operation>operations){
+                                 String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
 
         //patient.updateStatus() //  Aslam must contain the map of measurements and all this updated;
 

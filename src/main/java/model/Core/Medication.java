@@ -4,13 +4,13 @@ import model.Exceptions.ValidationException;
 
 import java.util.ArrayList;
 
-public class Prescription implements Priceable{
+public class Medication implements Priceable{
     private String Name;
     private double cost;
     private int count;
     private boolean Instock;
     private ArrayList<String>Errors;
-    protected Prescription(String name, double cost, int count){
+    protected Medication(String name, double cost, int count){
         if(name==null)
             Errors.add("Name");
         else
