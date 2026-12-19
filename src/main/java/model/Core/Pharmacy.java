@@ -1,5 +1,7 @@
 package model.Core;
 
+import model.Connections.Connection;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,6 +28,11 @@ public class Pharmacy {
             this.current=new Pharmacy();
         }
         return current;
+    }
+
+    public void load(){
+        ConnectPharamcy c=new ConnectPharmacy();
+        cash=ConnectPharmacy.load();
     }
 
 }

@@ -84,7 +84,7 @@ public class Doctor extends Staff{
     public void changeActive(Boolean active){
         this.Active=active;
     }
-
+    // we should sent the history object
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
                                  String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
 
