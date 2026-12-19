@@ -1,6 +1,7 @@
 package model.People;
 
 import model.Core.Department;
+import model.Core.Operation;
 import model.Core.Prescription;
 import model.Enums.Gender;
 import model.Enums.Permissions;

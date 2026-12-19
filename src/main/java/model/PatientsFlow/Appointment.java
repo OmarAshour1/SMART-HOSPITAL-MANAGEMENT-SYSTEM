@@ -1,5 +1,6 @@
 package model.PatientsFlow;
 
+import model.Core.Operation;
 import model.Enums.AppointmentStatus;
 import model.Exceptions.ValidationException;
 import model.People.Doctor;
@@ -18,7 +19,7 @@ public class Appointment {
 
     private Patient patient;
 
-    private Operations operation;
+    private Operation operation;
 
     private AppointmentStatus status;
 
@@ -26,7 +27,7 @@ public class Appointment {
 
     public Appointment(){};
 
-    public Appointment(TimeSlot timeSlot, Operations operation, Patient patient, Doctor doctor, LocalDate date) {
+    public Appointment(TimeSlot timeSlot, Operation operation, Patient patient, Doctor doctor, LocalDate date) {
         if(timeSlot==null)
             Errors.add("TimeSlot");
         else{

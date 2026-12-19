@@ -12,6 +12,6 @@ public class PrescriptionFactory {
             cash.put(Name,m);
         }
         return m;
-        }
     }
+}
 

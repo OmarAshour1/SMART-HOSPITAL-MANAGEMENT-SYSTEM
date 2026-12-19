@@ -1,0 +1,54 @@
+package model.Connections;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JavaType;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+
+public abstract class Connection<T> {
+    private final ObjectMapper mapper;
+
+    private final Path databaseFile;
+    private final TypeReference<T> valueType;
+
+    protected Connection(Path filePath, String filename ,TypeReference<T> typeRef) throws IOException {
+        this.valueType = typeRef;
+
+        mapper = new ObjectMapper()
+                .registerModule(new JavaTimeModule())
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .enable(SerializationFeature.INDENT_OUTPUT)
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+
+        databaseFile = filePath.resolve(filename);
+
+
+        if (Files.notExists(filePath)) {
+            write(defaultValue());
+        }
+    }
+
+    protected abstract T defaultValue();
+
+    public final T read() throws IOException {
+        if (Files.notExists(databaseFile) || Files.size(databaseFile) == 0) {
+            return defaultValue();
+        }
+        return mapper.readValue(databaseFile.toFile(), valueType);
+    }
+
+    public final void write(T data) throws IOException {
+        Path parent = databaseFile.getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        mapper.writerFor(valueType).writeValue(databaseFile.toFile(), data);
+    }
+
+}
