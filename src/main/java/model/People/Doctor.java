@@ -29,6 +29,7 @@ public class Doctor extends Staff{
         super(name, gender, age, salary);
         count++;
         this.ID =count;
+        this.patients = new DoctorQueue();
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
 
@@ -54,6 +55,10 @@ public class Doctor extends Staff{
 
     public DoctorQueue getPatients() {
         return patients;
+    }
+
+    public void setPatients(DoctorQueue patients) {
+        this.patients = patients;
     }
 
     public ArrayList<TimeSlot> getTimeSlots() {

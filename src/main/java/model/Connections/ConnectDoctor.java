@@ -1,0 +1,23 @@
+package model.Connections;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import model.People.Doctor;
+import model.People.Patient;
+import model.Builders.PatientBuilder;
+
+import java.io.IOException;
+import java.nio.file.Path;
+
+
+public class ConnectDoctor extends Connection<Doctor> {
+
+    public  ConnectDoctor (String DoctorID) throws IOException {
+        super(Path.of("data", "Doctors"), DoctorID + ".json", new TypeReference<Doctor>(){});
+
+    }
+    @Override
+    protected Doctor defaultValue() {
+        return new PatientBuilder().build();
+    }
+
+}

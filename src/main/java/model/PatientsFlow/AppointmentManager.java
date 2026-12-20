@@ -28,7 +28,7 @@ public class AppointmentManager {
         return max;
     }
 
-    private Map<String , Appointment> getDayAppointments(LocalDate day) throws IOException {
+    public Map<String , Appointment> getDayAppointments(LocalDate day) throws IOException {
         return new ConnectAppointment(day).read();
     }
 
@@ -72,7 +72,7 @@ public class AppointmentManager {
 
         Map<String , Appointment> a = getDayAppointments(date);
 
-        int id = getMaxIdInDay(a)+1;
+        int id = p.getId();
 
         Appointment app = new Appointment(ts , o , p , d , date , id) ;
 
@@ -102,7 +102,7 @@ public class AppointmentManager {
         setFreeSlots(app.getDate() , m);
 
         Map<String , Appointment> newA = getDayAppointments(newDate);
-        int id = getMaxIdInDay(newA) + 1;
+        int id = app.getPatient().getId();
 
         app.setId(id);
         app.changeAppointment(newDate , newTs);
