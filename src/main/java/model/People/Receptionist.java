@@ -21,8 +21,8 @@ public class Receptionist extends Staff{
 
     private AppointmentManager appointmentManager;
 
-    public Receptionist(String name, Gender gender, int age, double salary) {
-        super(name, gender, age, salary);
+    public Receptionist(String name, Gender gender, int age, double salary,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         appointmentManager = new AppointmentManager();
     }
 

@@ -18,6 +18,7 @@ public class Doctor extends Staff{
     private  static ArrayList<Permissions>permissions;
     private  int ID;
     private static int count;
+    private Department department;
     private ArrayList<TimeSlot> timeSlots;
     private DoctorQueue patients;
     private LocalTime start;
@@ -25,10 +26,14 @@ public class Doctor extends Staff{
     private Patient current;
     private Boolean Active;
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end) {
-        super(name, gender, age, salary);
+                   LocalTime start,LocalTime end, Department department,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
+        if(department==null)
+            Errors.add("Department");
+        else
+            this.department = department;
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
 
@@ -40,32 +45,29 @@ public class Doctor extends Staff{
         this.Active=true;
     }
 
-
     public static ArrayList<Permissions> getPermissions() {
         return permissions;
     }
-
 
     public LocalTime getEnd() {
         return end;
     }
 
-
     public LocalTime getStart() {
         return start;
     }
-
 
     public DoctorQueue getPatients() {
         return patients;
     }
 
-
     public ArrayList<TimeSlot> getTimeSlots() {
         return timeSlots;
     }
 
-
+    public Department getDepartment() {
+        return department;
+    }
 
     public static int getCount() {
         return count;
@@ -82,7 +84,7 @@ public class Doctor extends Staff{
     public void changeActive(Boolean active){
         this.Active=active;
     }
-    // we should sent the history object
+
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
                                  String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
 
