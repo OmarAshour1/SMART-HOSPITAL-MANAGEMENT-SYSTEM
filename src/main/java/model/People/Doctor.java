@@ -26,8 +26,8 @@ public class Doctor extends Staff{
     private Patient current;
     private Boolean Active;
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end, Department department) {
-        super(name, gender, age, salary);
+                   LocalTime start,LocalTime end, Department department,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
         if(department==null)
