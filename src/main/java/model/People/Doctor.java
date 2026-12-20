@@ -40,21 +40,26 @@ public class Doctor extends Staff{
         this.Active=true;
     }
 
+
     public static ArrayList<Permissions> getPermissions() {
         return permissions;
     }
+
 
     public LocalTime getEnd() {
         return end;
     }
 
+
     public LocalTime getStart() {
         return start;
     }
 
+
     public DoctorQueue getPatients() {
         return patients;
     }
+
 
     public ArrayList<TimeSlot> getTimeSlots() {
         return timeSlots;
