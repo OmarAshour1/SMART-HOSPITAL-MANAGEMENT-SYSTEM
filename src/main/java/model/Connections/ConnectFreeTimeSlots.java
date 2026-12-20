@@ -5,6 +5,7 @@ import model.PatientsFlow.TimeSlot;
 import model.People.Patient;
 import model.Builders.PatientBuilder;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -23,6 +24,10 @@ public class ConnectFreeTimeSlots extends Connection<Map<String , ArrayList<Time
     protected Map<String , ArrayList<TimeSlot>> defaultValue() {
         Map<String , ArrayList<TimeSlot>> m = new HashMap<>();
         return m;
+    }
+
+    protected File getFolder() {
+        return new File("data/TimeSlots");
     }
 
 }

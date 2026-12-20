@@ -30,8 +30,8 @@ public class Doctor extends Staff{
     private Boolean Active;
 
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end) {
-        super(name, gender, age, salary);
+                   LocalTime start,LocalTime end,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
         this.patients = new DoctorQueue();

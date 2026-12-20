@@ -1,5 +1,6 @@
 package model.People;
 
+import model.Connections.ConnectDoctor;
 import model.Enums.Gender;
 import model.Enums.Permissions;
 
@@ -25,7 +26,7 @@ public class Administrator extends Staff {
     }
 
     public ArrayList<Doctor> viewDoctors(){
-
+        ConnectDoctor proxy=new ConnectDoctor()
 
     }
 
