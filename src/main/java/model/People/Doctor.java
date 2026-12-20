@@ -11,11 +11,14 @@ import model.PatientsFlow.TimeSlot;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 
 public class Doctor extends Staff{
 
-    private  static ArrayList<Permissions>permissions;
+    private  static ArrayList<Permissions>permissions=new ArrayList<>(
+            Arrays.asList(Permissions.Home,Permissions.Consultations,Permissions.PatientQueue)
+    );
     private  int ID;
     private static int count;
     private Department department;
@@ -25,6 +28,7 @@ public class Doctor extends Staff{
     private LocalTime end;
     private Patient current;
     private Boolean Active;
+
     public Doctor(String name, Gender gender, int age, double salary,
                    LocalTime start,LocalTime end, Department department,String UserName,String Password) {
         super(name, gender, age, salary,UserName,Password);
@@ -84,6 +88,8 @@ public class Doctor extends Staff{
     public void changeActive(Boolean active){
         this.Active=active;
     }
+
+
 
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
                                  String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
