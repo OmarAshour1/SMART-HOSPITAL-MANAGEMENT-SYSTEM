@@ -737,3 +737,88 @@
     -fx-background-radius: 9;
     -fx-padding: 9 14;
 }
+/* =========================================================
+   9. BILLING & PAYMENTS
+   ========================================================= */
+.billing-root {
+    -fx-background-color: #F2ECE0;
+}
+
+.billing-header {
+    -fx-background-color: #EFE9DC;
+    -fx-border-color: transparent transparent #DDD3C0 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 22;
+}
+
+.invoice-status-pill {
+    -fx-background-color: #EAE2D2;
+    -fx-border-color: #D2C5AC;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-text-fill: #4A4035;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 14;
+}
+
+.billing-list {
+    -fx-background-color: #FAF7F0;
+    -fx-border-color: #DDD3C0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 4;
+}
+
+.billing-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2B2620;
+    -fx-padding: 8 10;
+    -fx-background-radius: 8;
+}
+
+.billing-list .list-cell:filled:hover {
+    -fx-background-color: #EFE9DC;
+}
+
+.billing-list .list-cell:filled:selected {
+    -fx-background-color: #E3EDE4;
+    -fx-text-fill: #2B2620;
+    -fx-font-weight: bold;
+}
+
+.summary-label {
+    -fx-text-fill: #6E6558;
+    -fx-font-size: 13px;
+}
+
+.summary-value {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-discount {
+    -fx-text-fill: #A46E24;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-total-label, .summary-total-value {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.summary-paid {
+    -fx-text-fill: #355739;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.summary-remaining {
+    -fx-text-fill: #B3261E;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}

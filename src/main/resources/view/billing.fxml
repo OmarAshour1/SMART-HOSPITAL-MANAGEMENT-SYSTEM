@@ -1,140 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700" prefWidth="1120"
-            style="-fx-background-color: #F4F7FB; -fx-font-family: 'Segoe UI', Arial, sans-serif;"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.BillingController">
+<BorderPane prefHeight="720" prefWidth="1120" styleClass="billing-root" stylesheets="@../Style/Style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
 
-    <!-- Header -->
+    <!-- Top Header -->
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="16"
-              style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-width: 0 0 1 0;">
-            <padding>
-                <Insets top="16" right="24" bottom="16" left="24"/>
-            </padding>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="billing-header">
             <VBox spacing="2">
-                <Label text="Billing &amp; Payments"
-                       style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
-                <Label text="CareFlow Hospital System • Manage invoices and record payments"
-                       style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+                <Label styleClass="page-title" text="Billing &amp; Payments" />
             </VBox>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="newInvoiceButton" text="+ New Invoice" onAction="#handleNewInvoice"
-                    style="-fx-background-color: #0F766E; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 16; -fx-cursor: hand;"/>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button styleClass="btn-primary" text="+ New Invoice" />
         </HBox>
     </top>
 
-    <!-- Main Content -->
+    <!-- Main 3-Column Workspace -->
     <center>
         <HBox spacing="18">
-            <padding>
-                <Insets top="20" right="24" bottom="20" left="24"/>
-            </padding>
+            <padding><Insets bottom="22" left="22" right="22" top="18" /></padding>
 
-            <!-- Left Column: Invoice List -->
-            <VBox prefWidth="250" spacing="10"
-                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12;">
-                <padding>
-                    <Insets top="14" right="14" bottom="14" left="14"/>
-                </padding>
-                <Label text="Invoices" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
-                <TextField fx:id="searchField" promptText="Search ID or patient..."
-                           style="-fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6;"/>
-                <ListView fx:id="invoiceListView" VBox.vgrow="ALWAYS"
-                          style="-fx-background-color: transparent; -fx-border-color: #E2E8F0; -fx-border-radius: 6;"/>
+            <!-- Column 1: Invoices List -->
+            <VBox minWidth="230" prefWidth="250" spacing="12" styleClass="card">
+                <Label styleClass="section-title" text="Invoices" />
+                <TextField prefHeight="36" promptText="Search ID or patient..." />
+                <ListView styleClass="billing-list" VBox.vgrow="ALWAYS" />
             </VBox>
 
-            <!-- Center Column: Selected Invoice & Items -->
-            <VBox HBox.hgrow="ALWAYS" spacing="14"
-                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12;">
-                <padding>
-                    <Insets top="18" right="18" bottom="18" left="18"/>
-                </padding>
-
-                <HBox alignment="CENTER_LEFT" spacing="12">
-                    <VBox spacing="3">
-                        <Label fx:id="invoiceIdLabel" text="Select an Invoice"
-                               style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
-                        <Label fx:id="patientInfoLabel" text="No invoice selected"
-                               style="-fx-font-size: 12.5px; -fx-text-fill: #64748B;"/>
+            <!-- Column 2: Selected Invoice & Items Table -->
+            <VBox spacing="14" styleClass="card" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox spacing="2">
+                        <Label styleClass="section-title" text="Select an Invoice" />
+                        <Label styleClass="kpi-sub" text="No invoice selected" />
                     </VBox>
-                    <Region HBox.hgrow="ALWAYS"/>
-                    <Label fx:id="statusBadge" text="—"
-                           style="-fx-background-color: #E2E8F0; -fx-text-fill: #334155; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 5 12;"/>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label styleClass="invoice-status-pill" text="—" />
                 </HBox>
 
-                <Separator/>
+                <Separator />
 
-                <Label text="Invoice Items" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                <Label style="-fx-font-weight: bold; -fx-font-size: 13.5px; -fx-text-fill: #2B2620;" text="Invoice Items" />
 
-                <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="descColumn" text="Description" prefWidth="240"/>
-                        <TableColumn fx:id="qtyColumn" text="Qty" prefWidth="65"/>
-                        <TableColumn fx:id="unitPriceColumn" text="Unit Price" prefWidth="105"/>
-                        <TableColumn fx:id="amountColumn" text="Amount" prefWidth="105"/>
-                    </columns>
+                <TableView VBox.vgrow="ALWAYS">
                     <columnResizePolicy>
-                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
+                    <columns>
+                        <TableColumn prefWidth="220" text="Description" />
+                        <TableColumn prefWidth="70" text="Qty" />
+                        <TableColumn prefWidth="110" text="Unit Price" />
+                        <TableColumn prefWidth="110" text="Amount" />
+                    </columns>
                 </TableView>
             </VBox>
 
-            <!-- Right Column: Payment Summary & History -->
-            <VBox prefWidth="300" spacing="14"
-                  style="-fx-background-color: white; -fx-background-radius: 12; -fx-border-color: #E2E8F0; -fx-border-radius: 12;">
-                <padding>
-                    <Insets top="18" right="18" bottom="18" left="18"/>
-                </padding>
-
-                <Label text="Payment Summary" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
-
-                <GridPane hgap="10" vgap="8">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="ALWAYS"/>
-                        <ColumnConstraints halignment="RIGHT"/>
-                    </columnConstraints>
-
-                    <Label text="Subtotal" style="-fx-text-fill: #64748B;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <Label fx:id="subtotalLabel" text="EGP 0.00" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-
-                    <Label text="Discount" style="-fx-text-fill: #64748B;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <Label fx:id="discountLabel" text="EGP 0.00" style="-fx-font-weight: bold; -fx-text-fill: #0F766E;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-
-                    <Separator GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
-
-                    <Label text="Total" style="-fx-font-weight: bold; -fx-text-fill: #0F172A;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                    <Label fx:id="totalLabel" text="EGP 0.00" style="-fx-font-weight: bold; -fx-font-size: 14px;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-
-                    <Label text="Paid" style="-fx-text-fill: #64748B;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                    <Label fx:id="paidLabel" text="EGP 0.00" style="-fx-font-weight: bold; -fx-text-fill: #15803D;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-
-                    <Label text="Remaining" style="-fx-text-fill: #64748B;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                    <Label fx:id="remainingLabel" text="EGP 0.00" style="-fx-font-weight: bold; -fx-text-fill: #B91C1C;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-                </GridPane>
-
-                <Separator/>
+            <!-- Column 3: Payment Summary, Record Payment & History -->
+            <VBox minWidth="275" prefWidth="295" spacing="14" styleClass="card">
+                <Label styleClass="section-title" text="Payment Summary" />
 
                 <VBox spacing="8">
-                    <Label text="Record Payment" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
-                    <TextField fx:id="paymentAmountField" promptText="Amount (EGP)"/>
-                    <ComboBox fx:id="paymentTypeCombo" maxWidth="Infinity"/>
-                    <Button fx:id="processPaymentButton" text="Process Payment" maxWidth="Infinity"
-                            onAction="#handleProcessPayment"
-                            style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 9 14; -fx-cursor: hand;"/>
-                    <Label fx:id="feedbackLabel" wrapText="true" style="-fx-font-size: 12px;"/>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="summary-label" text="Subtotal" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="summary-value" text="EGP 0.00" />
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="summary-label" text="Discount" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="summary-discount" text="EGP 0.00" />
+                    </HBox>
+
+                    <Separator />
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="summary-total-label" text="Total" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="summary-total-value" text="EGP 0.00" />
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="summary-label" text="Paid" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="summary-paid" text="EGP 0.00" />
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label styleClass="summary-label" text="Remaining" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label styleClass="summary-remaining" text="EGP 0.00" />
+                    </HBox>
                 </VBox>
 
-                <Separator/>
+                <Separator />
 
-                <VBox spacing="6" VBox.vgrow="ALWAYS">
-                    <Label text="Payment History" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
-                    <ListView fx:id="paymentHistoryList" VBox.vgrow="ALWAYS"
-                              style="-fx-border-color: #E2E8F0; -fx-border-radius: 6;"/>
+                <!-- Record Payment -->
+                <VBox spacing="10">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 13.5px; -fx-text-fill: #2B2620;" text="Record Payment" />
+                    <TextField prefHeight="36" promptText="Amount (EGP)" />
+                    <ComboBox maxWidth="1.7976931348623157E308" prefHeight="36" promptText="Payment method" />
+                    <Button maxWidth="1.7976931348623157E308" prefHeight="38" styleClass="btn-primary" text="Process Payment" />
+                </VBox>
+
+                <Separator />
+
+                <!-- Payment History -->
+                <VBox spacing="8" VBox.vgrow="ALWAYS">
+                    <Label style="-fx-font-weight: bold; -fx-font-size: 13.5px; -fx-text-fill: #2B2620;" text="Payment History" />
+                    <ListView prefHeight="130" styleClass="billing-list" VBox.vgrow="ALWAYS" />
                 </VBox>
             </VBox>
         </HBox>
