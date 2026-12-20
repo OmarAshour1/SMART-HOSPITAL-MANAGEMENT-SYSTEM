@@ -34,11 +34,11 @@ public class Receptionist extends Staff{
         return new ConnectPatient(Integer.toString(patientID)).read();
     }
 
-    private void setPatientToDatabase(Patient p){
-        new ConnectPatient(Integer.toString(p.getPatientID()), p);
+    private void setPatientToDatabase(Patient p) throws IOException{
+        new ConnectPatient(Integer.toString(p.getPatientID())).write(p);
     }
 
-    public void createNewPatient(int attributes){ // Patient class is not done yet , just simulating
+    public void createNewPatient(int attributes) throws IOException { // Patient class is not done yet , just simulating
         Patient p = new PatientBuilder().build(); // set values before building
         setPatientToDatabase(p);
     }
@@ -52,6 +52,7 @@ public class Receptionist extends Staff{
         Patient p = getPatientFromDatabase(patientID);//patients in GUI are selected from a dropbox menu , so no need to validate
         p.addOperation(o);
         if(appointmentManager.makeAppointment(ts , o , p , d , date)){
+            setPatientToDatabase(p);
             return true;
         }
         return false;
@@ -83,10 +84,11 @@ public class Receptionist extends Staff{
         return false;
     }
 
-    public Appointment CallPatient(int doctorId , int patientId) throws IOException {
+    public Appointment callPatient(int doctorId) throws IOException {
         Doctor d = new ConnectDoctor(Integer.toString(doctorId)).read();
         DoctorQueue dq = d.getPatients();
         Appointment app = dq.pop();
+        new ConnectDoctor(Integer.toString(doctorId)).write(d);
         if(app != null)return app;
         return null;
     }
