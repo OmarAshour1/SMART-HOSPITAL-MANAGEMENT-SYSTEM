@@ -17,7 +17,7 @@ public class ConnectPatient extends Connection<Patient> {
     }
     @Override
     protected Patient defaultValue() {
-        return new PatientBuilder().build();
+        return null;
     }
 
     @Override
