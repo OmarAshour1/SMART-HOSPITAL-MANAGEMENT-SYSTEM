@@ -45,6 +45,7 @@ public class Receptionist extends Staff{
     public Boolean makeNewAppointment(TimeSlot ts, OperationsNames opName, int patientID, Doctor d, LocalDate date) throws IOException {
         Operation o = new Operation(opName);
         Patient p = getPatientFromDatabase(patientID);//patients in GUI are selected from a dropbox menu , so no need to validate
+        p.addOperation(o);
         if(appointmentManager.makeAppointment(ts , o , p , d , date)){
             return true;
         }
@@ -77,8 +78,12 @@ public class Receptionist extends Staff{
         return false;
     }
 
-    public Appointment CallPatient()
-
-
+    public Appointment CallPatient(int doctorId , int patientId) throws IOException {
+        Doctor d = new ConnectDoctor(Integer.toString(doctorId)).read();
+        DoctorQueue dq = d.getPatients();
+        Appointment app = dq.pop();
+        if(app != null)return app;
+        return null;
+    }
 
 }
