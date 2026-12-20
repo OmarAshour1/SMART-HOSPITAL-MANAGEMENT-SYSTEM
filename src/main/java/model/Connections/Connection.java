@@ -6,9 +6,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 
 public abstract class Connection<T> {
@@ -33,7 +35,7 @@ public abstract class Connection<T> {
             write(defaultValue());
         }
     }
-
+    protected abstract File getFolder();
     protected abstract T defaultValue();
 
     public final T read() throws IOException {
@@ -49,6 +51,22 @@ public abstract class Connection<T> {
             Files.createDirectories(parent);
         }
         mapper.writerFor(valueType).writeValue(databaseFile.toFile(), data);
+    }
+
+    public ArrayList<T> loadAll() throws IOException {
+        ArrayList<T>results=new ArrayList<>();
+        File folder=this.getFolder();
+        if(folder==null)
+            return results;
+        if(!folder.exists())
+            Files.createDirectories(folder.toPath());
+
+        File[] files=folder.listFiles();
+        for(File f:files){
+            T item=mapper.readValue(f,valueType);
+            results.add(item);
+        }
+        return results;
     }
 
 }

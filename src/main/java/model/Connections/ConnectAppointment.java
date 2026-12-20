@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import model.PatientsFlow.Appointment;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,6 +26,11 @@ public class ConnectAppointment extends Connection<Map<String , Appointment>> {
                         new TypeReference<Map<String , Appointment>>() {
                 });
 
+        }
+
+        @Override
+        protected File getFolder() {
+                return new File("data/Appointments");
         }
 
         protected  Map<String , Appointment> defaultValue(){

@@ -11,25 +11,34 @@ import model.PatientsFlow.TimeSlot;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 
 public class Doctor extends Staff{
 
-    private  static ArrayList<Permissions>permissions;
+    private  static ArrayList<Permissions>permissions=new ArrayList<>(
+            Arrays.asList(Permissions.Home,Permissions.Consultations,Permissions.PatientQueue)
+    );
     private  int ID;
     private static int count;
+    private Department department;
     private ArrayList<TimeSlot> timeSlots;
     private DoctorQueue patients;
     private LocalTime start;
     private LocalTime end;
     private Patient current;
     private Boolean Active;
+
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end) {
-        super(name, gender, age, salary);
+                   LocalTime start,LocalTime end,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
         this.patients = new DoctorQueue();
+        if(department==null)
+            Errors.add("Department");
+        else
+            this.department = department;
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
 
@@ -65,7 +74,9 @@ public class Doctor extends Staff{
         return timeSlots;
     }
 
-
+    public Department getDepartment() {
+        return department;
+    }
 
     public static int getCount() {
         return count;

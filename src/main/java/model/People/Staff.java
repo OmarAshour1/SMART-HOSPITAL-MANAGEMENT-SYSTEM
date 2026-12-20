@@ -9,13 +9,17 @@ public abstract class Staff extends Person{
 
     private Boolean LogedIn;
     private double Salary;
-    public Staff(String name, Gender gender, int age,double salary) {
+    private String UserName;
+    private String Password;
+    public Staff(String name, Gender gender, int age,double salary,String UserName,String Password) {
         super(name, gender, age);
         this.LogedIn=false;
         if(Salary<=0)
             Errors.add("Salary");
         else
             this.Salary=salary;
+        this.UserName=UserName;
+        this.Password=Password;
     }
 
     public Boolean setSalary(double salary) {

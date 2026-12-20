@@ -8,14 +8,14 @@ import java.util.List;
 
 public class Accountant extends Staff {
 
-    private static final List<Permissions> PERMISSIONS = List.of(
+    private static List<Permissions> PERMISSIONS = List.of(
             Permissions.Home,
             Permissions.Billing,
             Permissions.Reports
     );
 
-    public Accountant(String name, Gender gender, int age, double salary) {
-        super(name, gender, age, salary);
+    public Accountant(String name, Gender gender, int age, double salary,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         if (Errors != null && !Errors.isEmpty()) {
             throw new ValidationException(Errors);
         }

@@ -3,6 +3,7 @@ package model.Connections;
 import com.fasterxml.jackson.core.type.TypeReference;
 import model.Billing.Invoice;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -18,4 +19,10 @@ public class ConnectInvoices extends Connection<ArrayList<Invoice>> {
     protected ArrayList<Invoice> defaultValue() {
         return new ArrayList<>();
     }
+
+    @Override
+    protected File getFolder() {
+        return new File("data/Invoices");
+    }
+
 }

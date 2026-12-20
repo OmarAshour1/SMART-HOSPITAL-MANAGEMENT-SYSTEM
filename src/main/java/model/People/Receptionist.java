@@ -6,6 +6,7 @@ import model.Connections.ConnectPatient;
 import model.Core.Operation;
 import model.Enums.Gender;
 import model.Enums.OperationsNames;
+import model.Enums.Permissions;
 import model.PatientsFlow.Appointment;
 import model.PatientsFlow.AppointmentManager;
 import model.PatientsFlow.DoctorQueue;
@@ -14,14 +15,18 @@ import model.PatientsFlow.TimeSlot;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 
 public class Receptionist extends Staff{
 
     private AppointmentManager appointmentManager;
+    private  static ArrayList<Permissions>permissions=new ArrayList<>(
+            Arrays.asList(Permissions.Home,Permissions.PatientQueue,Permissions.Patient,Permissions.Appointments)
+    );
 
-    public Receptionist(String name, Gender gender, int age, double salary) {
-        super(name, gender, age, salary);
+    public Receptionist(String name, Gender gender, int age, double salary,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         appointmentManager = new AppointmentManager();
     }
 
