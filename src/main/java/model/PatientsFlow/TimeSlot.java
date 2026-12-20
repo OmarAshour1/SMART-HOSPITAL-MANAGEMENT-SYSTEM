@@ -19,6 +19,14 @@ public class TimeSlot {
 
     }
 
+    public LocalTime getStart() {
+        return Start;
+    }
+
+    public LocalTime getEnd() {
+        return End;
+    }
+
     public Boolean book(){
         if(this.Booked==true)
             return false;

@@ -11,11 +11,14 @@ import model.PatientsFlow.TimeSlot;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
 
 public class Doctor extends Staff{
 
-    private  static ArrayList<Permissions>permissions;
+    private  static ArrayList<Permissions>permissions=new ArrayList<>(
+            Arrays.asList(Permissions.Home,Permissions.Consultations,Permissions.PatientQueue)
+    );
     private  int ID;
     private static int count;
     private Department department;
@@ -25,11 +28,13 @@ public class Doctor extends Staff{
     private LocalTime end;
     private Patient current;
     private Boolean Active;
+
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end, Department department) {
-        super(name, gender, age, salary);
+                   LocalTime start,LocalTime end,String UserName,String Password) {
+        super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
+        this.patients = new DoctorQueue();
         if(department==null)
             Errors.add("Department");
         else
@@ -59,6 +64,10 @@ public class Doctor extends Staff{
 
     public DoctorQueue getPatients() {
         return patients;
+    }
+
+    public void setPatients(DoctorQueue patients) {
+        this.patients = patients;
     }
 
     public ArrayList<TimeSlot> getTimeSlots() {
