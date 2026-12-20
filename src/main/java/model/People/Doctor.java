@@ -30,10 +30,11 @@ public class Doctor extends Staff{
     private Boolean Active;
 
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end, Department department,String UserName,String Password) {
-        super(name, gender, age, salary,UserName,Password);
+                   LocalTime start,LocalTime end) {
+        super(name, gender, age, salary);
         count++;
         this.ID =count;
+        this.patients = new DoctorQueue();
         if(department==null)
             Errors.add("Department");
         else
@@ -65,6 +66,10 @@ public class Doctor extends Staff{
         return patients;
     }
 
+    public void setPatients(DoctorQueue patients) {
+        this.patients = patients;
+    }
+
     public ArrayList<TimeSlot> getTimeSlots() {
         return timeSlots;
     }
@@ -88,9 +93,7 @@ public class Doctor extends Staff{
     public void changeActive(Boolean active){
         this.Active=active;
     }
-
-
-
+    // we should sent the history object
     public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
                                  String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
 

@@ -1,7 +1,9 @@
 package model.Core;
 
+import model.Connections.ConnectPharmacy;
 import model.Connections.Connection;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,9 +32,9 @@ public class Pharmacy {
         return current;
     }
 
-    public void load(){
-        ConnectPharamcy c=new ConnectPharmacy();
-        cash=ConnectPharmacy.load();
+    public void load() throws IOException {
+        ConnectPharmacy c = new ConnectPharmacy();
+        cash= c.read();
     }
 
 }

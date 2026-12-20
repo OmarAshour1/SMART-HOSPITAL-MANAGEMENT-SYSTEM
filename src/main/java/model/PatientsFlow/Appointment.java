@@ -58,7 +58,15 @@ public class Appointment {
         this.id=id;
     }
 
-    public Boolean changeAppointment (LocalDate date,TimeSlot timeSlot){
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Boolean changeAppointment (LocalDate date, TimeSlot timeSlot){
         this.Date=date;
         this.timeSlot=timeSlot;
         this.timeSlot.book();
