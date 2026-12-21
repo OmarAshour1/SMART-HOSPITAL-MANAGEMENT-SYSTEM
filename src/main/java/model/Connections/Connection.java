@@ -1,10 +1,10 @@
 package model.Connections;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import model.People.Accountant;
 
 import java.io.File;
 import java.io.IOException;
@@ -16,8 +16,18 @@ import java.util.ArrayList;
 public abstract class Connection<T> {
     private final ObjectMapper mapper;
 
-    private final Path databaseFile;
-    private final TypeReference<T> valueType;
+    private  Path databaseFile;
+    private  TypeReference<T> valueType;
+
+    protected Connection(TypeReference<T> typeRef){
+        mapper = new ObjectMapper()
+                .registerModule(new JavaTimeModule())
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .enable(SerializationFeature.INDENT_OUTPUT)
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        valueType=typeRef;
+
+    };
 
     protected Connection(Path filePath, String filename ,TypeReference<T> typeRef) throws IOException {
         this.valueType = typeRef;
@@ -53,7 +63,7 @@ public abstract class Connection<T> {
         mapper.writerFor(valueType).writeValue(databaseFile.toFile(), data);
     }
 
-    public ArrayList<T> loadAll() throws IOException {
+    public ArrayList<Accountant> loadAll() throws IOException {
         ArrayList<T>results=new ArrayList<>();
         File folder=this.getFolder();
         if(folder==null)
