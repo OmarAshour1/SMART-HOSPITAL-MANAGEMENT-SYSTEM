@@ -18,6 +18,7 @@ public class Patient {
     private LocalDate dateOfBirth;
     private boolean active;
     private Map<LocalDate , PatientHistory> history;
+    private ArrayList<Operation> operations;
     private ArrayList<String>Errors;
     public Patient(String name, String phone, String address,
                    LocalDate dateOfBirth) {
@@ -30,6 +31,7 @@ public class Patient {
         this.address = address;
         this.dateOfBirth = dateOfBirth;
         this.active = true;
+        operations = new ArrayList<>();
     }
 
     private void validate(String name, String phone, String address,
@@ -72,6 +74,10 @@ public class Patient {
 
     public boolean isActive() {
         return active;
+    }
+
+    public void addOperation(Operation o){
+        if(o != null)operations.add(o);
     }
 
 

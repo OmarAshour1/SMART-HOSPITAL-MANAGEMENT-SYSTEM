@@ -1,14 +1,18 @@
 package model.People;
 
+import model.Connections.ConnectUsers;
 import model.Core.Department;
 import model.Core.Operation;
 import model.Core.Medication;
 import model.Enums.Gender;
 import model.Enums.Permissions;
+import model.Enums.Role;
 import model.Exceptions.ValidationException;
+import model.Login.Account;
 import model.PatientsFlow.DoctorQueue;
 import model.PatientsFlow.TimeSlot;
 
+import java.io.IOException;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,7 +33,7 @@ public class Doctor extends Staff{
     private Boolean Active;
 
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end,String UserName,String Password) {
+                   LocalTime start,LocalTime end,String UserName,String Password) throws IOException {
         super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
@@ -41,6 +45,10 @@ public class Doctor extends Staff{
             this.timeSlots.add(new TimeSlot(false,start,start.plusHours(1)));
             start=start.plusHours(1);
         }
+
+        Map<String , Account> accounts = new ConnectUsers().read();
+        accounts.put(UserName , new Account(Role.Doctor , Integer.toString(ID)));
+        new ConnectUsers().write(accounts);
 
         this.Active=true;
     }

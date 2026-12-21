@@ -1,9 +1,13 @@
 package model.People;
 
+import model.Connections.ConnectUsers;
 import model.Enums.Gender;
 import model.Enums.Permissions;
+import model.Login.Account;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Map;
 
 public abstract class Staff extends Person{
 
@@ -11,7 +15,7 @@ public abstract class Staff extends Person{
     private double Salary;
     private String UserName;
     private String Password;
-    public Staff(String name, Gender gender, int age,double salary,String UserName,String Password) {
+    public Staff(String name, Gender gender, int age,double salary,String UserName,String Password) throws IOException {
         super(name, gender, age);
         this.LogedIn=false;
         if(Salary<=0)
@@ -20,6 +24,8 @@ public abstract class Staff extends Person{
             this.Salary=salary;
         this.UserName=UserName;
         this.Password=Password;
+        Map<String, Account> accounts = new ConnectUsers().read();
+        accounts.put(UserName , new Account(role , id));
     }
 
     public Boolean setSalary(double salary) {
