@@ -1,13 +1,8 @@
-
 package model.Core;
-
 import model.Enums.MedicationStatus;
 import model.Exceptions.ValidationException;
-
 import java.util.ArrayList;
-
 public class Medication implements Priceable {
-
     private String name;
     private String category;
     private int stock;

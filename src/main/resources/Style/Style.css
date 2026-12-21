@@ -822,3 +822,242 @@
     -fx-font-size: 13px;
     -fx-font-weight: bold;
 }
+
+/* =========================================
+   PHARMACY DASHBOARD
+   ========================================= */
+
+/* Header */
+.ph-header-tag {
+    -fx-background-color: #E4EBDD;
+    -fx-text-fill: #4F6D52;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 12 7 12;
+    -fx-background-radius: 20;
+}
+
+.ph-header-caption {
+    -fx-text-fill: #82796D;
+    -fx-font-size: 11px;
+}
+
+
+/* KPI Cards */
+.ph-kpi-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14px;
+    -fx-border-color: #DDD3C0;
+    -fx-border-radius: 14px;
+    -fx-border-width: 1px;
+    -fx-padding: 18px;
+    -fx-effect: dropshadow(gaussian, rgba(43,38,32,0.06), 9, 0, 0, 3);
+}
+
+.ph-kpi-label {
+    -fx-text-fill: #82796D;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+.ph-kpi-value {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.ph-kpi-value-warning {
+    -fx-text-fill: #B17A32;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.ph-kpi-value-danger {
+    -fx-text-fill: #B94E48;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.ph-kpi-description {
+    -fx-text-fill: #938A7D;
+    -fx-font-size: 11px;
+}
+
+.ph-kpi-icon {
+    -fx-background-color: #E9EFE6;
+    -fx-text-fill: #4F6D52;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 11 6 11;
+    -fx-background-radius: 9px;
+}
+
+.ph-kpi-icon-warning {
+    -fx-background-color: #F8EEDC;
+    -fx-text-fill: #B17A32;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 11 6 11;
+    -fx-background-radius: 9px;
+}
+
+.ph-kpi-icon-danger {
+    -fx-background-color: #F7E7E5;
+    -fx-text-fill: #B94E48;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 11 6 11;
+    -fx-background-radius: 9px;
+}
+
+
+/* Inventory Card */
+.ph-inventory-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15px;
+    -fx-border-color: #DDD3C0;
+    -fx-border-radius: 15px;
+    -fx-border-width: 1px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(43,38,32,0.05), 10, 0, 0, 3);
+}
+
+.ph-section-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.ph-section-subtitle {
+    -fx-text-fill: #938A7D;
+    -fx-font-size: 11px;
+}
+
+.ph-section-tag {
+    -fx-background-color: #F0F3EC;
+    -fx-text-fill: #4F6D52;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 11 7 11;
+    -fx-background-radius: 15px;
+}
+
+.ph-field-label {
+    -fx-text-fill: #655D52;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.ph-search-field {
+    -fx-background-color: #FAF9F6;
+    -fx-border-color: #DDD3C0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 12px;
+}
+
+.ph-search-field:focused {
+    -fx-border-color: #4F6D52;
+    -fx-background-color: #FFFFFF;
+}
+
+.ph-table-title {
+    -fx-text-fill: #2B2620;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.ph-table-hint {
+    -fx-text-fill: #938A7D;
+    -fx-font-size: 10px;
+}
+
+
+/* Medication Table */
+.ph-medication-table {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 9px;
+    -fx-border-color: #E5DED2;
+    -fx-border-radius: 9px;
+    -fx-border-width: 1px;
+    -fx-table-cell-border-color: #F0ECE5;
+}
+
+.ph-medication-table .column-header-background {
+    -fx-background-color: #F3F0E9;
+    -fx-background-radius: 9px 9px 0 0;
+}
+
+.ph-medication-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+    -fx-border-color: transparent transparent #E5DED2 transparent;
+}
+
+.ph-medication-table .column-header .label {
+    -fx-text-fill: #625B50;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.ph-medication-table .table-cell {
+    -fx-text-fill: #3C3730;
+    -fx-font-size: 11px;
+    -fx-padding: 12px 9px;
+    -fx-border-color: transparent transparent #F0ECE5 transparent;
+}
+
+.ph-medication-table .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-cell-size: 43px;
+}
+
+.ph-medication-table .table-row-cell:odd {
+    -fx-background-color: #FCFBF8;
+}
+
+.ph-medication-table .table-row-cell:hover {
+    -fx-background-color: #F2F5EF;
+}
+
+.ph-medication-table .table-row-cell:selected {
+    -fx-background-color: #E5EDE1;
+}
+
+.ph-medication-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #2B2620;
+}
+
+
+/* Empty Table */
+.ph-empty-title {
+    -fx-text-fill: #5E584E;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.ph-empty-description {
+    -fx-text-fill: #938A7D;
+    -fx-font-size: 11px;
+}
+
+
+/* Feedback */
+.ph-feedback-area {
+    -fx-background-color: #F3F5F0;
+    -fx-background-radius: 8px;
+    -fx-padding: 11px 13px;
+}
+
+.ph-feedback-dot {
+    -fx-text-fill: #4F6D52;
+    -fx-font-size: 9px;
+}
+
+.ph-feedback-text {
+    -fx-text-fill: #596653;
+    -fx-font-size: 11px;
+}
