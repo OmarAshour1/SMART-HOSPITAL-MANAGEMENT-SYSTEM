@@ -63,7 +63,7 @@ public abstract class Connection<T> {
         mapper.writerFor(valueType).writeValue(databaseFile.toFile(), data);
     }
 
-    public ArrayList<Accountant> loadAll() throws IOException {
+    public ArrayList<T> loadAll() throws IOException {
         ArrayList<T>results=new ArrayList<>();
         File folder=this.getFolder();
         if(folder==null)

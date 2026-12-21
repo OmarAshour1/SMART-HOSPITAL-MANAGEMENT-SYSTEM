@@ -2,6 +2,7 @@ package model.People;
 
 import model.Connections.ConnectAccountant;
 import model.Connections.ConnectDoctor;
+import model.Connections.ConnectPharmacist;
 import model.Connections.ConnectReceptionist;
 import model.Enums.Gender;
 import model.Enums.Permissions;
@@ -35,6 +36,8 @@ public class Administrator extends Staff {
         return proxy.loadAll();
     }
 
+
+
     public ArrayList<Receptionist> viewReceptionist()throws IOException{
 
         ConnectReceptionist proxy=new ConnectReceptionist();
@@ -51,12 +54,13 @@ public class Administrator extends Staff {
 
     }
 
-    public ArrayList<Accountant> viewAccountant()throws IOException{
+    public ArrayList<Pharmacist> viewPharmacist()throws IOException{
 
-        ConnectAccountant proxy=new ConnectAccountant();
+        ConnectPharmacist proxy=new ConnectPharmacist();
 
         return proxy.loadAll();
 
     }
+
 
 }

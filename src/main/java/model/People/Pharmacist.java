@@ -4,6 +4,7 @@ import javafx.util.Pair;
 import model.Core.Department;
 import model.Core.Medication;
 import model.Core.Pharmacy;
+import model.Core.Prescription;
 import model.Enums.Gender;
 import model.Exceptions.ValidationException;
 
@@ -27,11 +28,11 @@ public class Pharmacist extends Staff{
 
         Pharmacy pharmacy=Pharmacy.makePharmacy();
 
-        Prscription prscription=pharmacy.getNextPrescription();
+        Prescription prscription=pharmacy.getNextPrescription();
 
         Map<String ,Double>res=new HashMap<>();
         double cost=0;
-        for(Pair<Medication,Integer> med:prscription){
+        for(Pair<Medication,Integer> med:prscription.getPrescription()){
             Medication medication=med.getKey();
             cost+=medication.cost(med.getValue());
             res.put(medication.getName(), (double) medication.getAvailable(med.getValue()));
