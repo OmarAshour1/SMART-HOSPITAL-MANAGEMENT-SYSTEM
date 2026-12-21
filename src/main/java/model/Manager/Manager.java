@@ -100,7 +100,7 @@ public class Manager {
     //make prescribtion
     //make history
 
-    public
+    public Boolean
 
 
 }
