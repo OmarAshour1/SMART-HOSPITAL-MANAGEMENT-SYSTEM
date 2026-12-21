@@ -822,3 +822,125 @@
     -fx-font-size: 13px;
     -fx-font-weight: bold;
 }
+.consultation-root {
+    -fx-background-color: #EFECE4;
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.card-box {
+    -fx-background-color: #FAF9F5;
+    -fx-background-radius: 14;
+    -fx-border-color: #DDD6C7;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+}
+
+.sub-card {
+    -fx-background-color: #F4F1EA;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2DDD2;
+    -fx-border-radius: 10;
+}
+
+.patient-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242925;
+}
+
+.patient-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6B706B;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #242925;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3F4741;
+}
+
+/* Primary Action Button (Balto Forest Green) */
+.btn-primary {
+    -fx-background-color: #4A6B53;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 10 20;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: #3D5945;
+}
+
+/* Top Section Switcher Buttons */
+.tab-btn {
+    -fx-background-color: #E5DFD3;
+    -fx-text-fill: #3A423C;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.tab-btn:hover {
+    -fx-background-color: #D8D0C0;
+}
+.tab-btn-active {
+    -fx-background-color: #4A6B53;
+    -fx-text-fill: white;
+}
+
+/* Vital Signs Tiles */
+.vital-tile {
+    -fx-background-color: #F4F1EA;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2DDD2;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+
+.allergy-box {
+    -fx-background-color: #FCECEC;
+    -fx-border-color: #F3C2C2;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+.allergy-title {
+    -fx-text-fill: #B42318;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.allergy-value {
+    -fx-text-fill: #242925;
+    -fx-font-weight: bold;
+}
+
+/* Inputs & Tables */
+.balto-input, .balto-textarea, .balto-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D5CEBF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 10;
+}
+.balto-input:focused, .balto-textarea:focused {
+    -fx-border-color: #4A6B53;
+}
+
+.balto-table, .balto-list {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DDD6C7;
+    -fx-border-radius: 8;
+}
+
+.transparent-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
