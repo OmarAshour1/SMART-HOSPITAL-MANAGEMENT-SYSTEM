@@ -135,4 +135,5 @@ public class Patient {
     public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
     }
+
 }

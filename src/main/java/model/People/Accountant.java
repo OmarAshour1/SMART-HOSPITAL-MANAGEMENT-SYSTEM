@@ -22,7 +22,11 @@ public class Accountant extends Staff {
             Permissions.Reports
     );
 
-    public Accountant(String name, Gender gender, int age, double salary,String UserName,String Password) throws IOException {
+    public int getId() {
+        return id;
+    }
+
+    public Accountant(String name, Gender gender, int age, double salary, String UserName, String Password) throws IOException {
         super(name, gender, age, salary,UserName,Password);
         if (Errors != null && !Errors.isEmpty()) {
             throw new ValidationException(Errors);

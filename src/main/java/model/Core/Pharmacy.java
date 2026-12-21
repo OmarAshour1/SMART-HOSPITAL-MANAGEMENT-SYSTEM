@@ -1,5 +1,7 @@
 package model.Core;
 
+import javafx.util.Pair;
+import model.Connections.ConnectMedication;
 import model.Connections.ConnectPharmacy;
 import model.Connections.Connection;
 
@@ -39,10 +41,7 @@ public class Pharmacy {
         return current;
     }
 
-    public void load() throws IOException {
-        ConnectPharmacy c = new ConnectPharmacy();
-        cash= c.read();
-    }
+
 
     public Boolean addPrescription(Prescription p){
         if(p==null)
@@ -66,10 +65,9 @@ public class Pharmacy {
         res.put("Cost",med.cost(quantity));
 
         res.put("Change",med.getChange(quantity));
-
-        ConnectPharmacy pharmacy=new ConnectPharmacy();
-
-        pharmacy.write(cash);
+        Pair<Medication,Integer>ans=new Pair<Medication,Integer>(med,med.getCount());
+        ConnectMedication pharmacy=new ConnectMedication(med.getName());
+        pharmacy.write(ans);
 
         return res;
 

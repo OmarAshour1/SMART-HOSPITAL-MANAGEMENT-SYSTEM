@@ -22,14 +22,21 @@ public class Manager {
     private ArrayList<Pharmacist> pharmacists;
     private Staff user;
     private Boolean loggedIn;
-
-    public Manager() throws IOException {
+    private  static Manager manager;
+    private Manager() throws IOException {
         accountants = new ConnectAccountant().loadAll();
         administrators = new ConnectAdministrator().loadAll();
         doctors = new ConnectDoctor().loadAll();
         receptionists = new ConnectReceptionist().loadAll();
         pharmacists = new ConnectPharmacist().loadAll();
         loggedIn = false;
+    }
+
+    public static Manager buildManger() throws IOException {
+        if(manager==null){
+            manager=new Manager();
+        }
+        return manager;
     }
 
     public void login(String username , String password , Role role) throws IOException {
@@ -95,12 +102,39 @@ public class Manager {
         return ((Receptionist) user).callPatient(id);
     }
 
+    public ArrayList<Administrator> getAdministrators() {
+        return administrators;
+    }
+
+    public ArrayList<Accountant> getAccountants() {
+        return accountants;
+    }
+
+    public ArrayList<Doctor> getDoctors() {
+        return doctors;
+    }
+
+    public ArrayList<Receptionist> getReceptionists() {
+        return receptionists;
+    }
+
+    public ArrayList<Pharmacist> getPharmacists() {
+        return pharmacists;
+    }
+
+    public Staff getUser() {
+        return user;
+    }
+
+    public Boolean getLoggedIn() {
+        return loggedIn;
+    }
 
     //-------------------------------------Doctor Responsibilities----------------------------------
     //make prescribtion
     //make history
 
-    public
+
 
 
 }

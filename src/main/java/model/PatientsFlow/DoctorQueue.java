@@ -3,6 +3,7 @@ package model.PatientsFlow;
 import javafx.util.Pair;
 import model.People.Patient;
 
+import java.io.IOException;
 import java.sql.Time;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -23,10 +24,10 @@ public class DoctorQueue {
         queue.offer(new Pair<> (appointment.getTimeSlot().getStart() , appointment.getPatient()));
     }
 
-    public Appointment pop(){
+    public Appointment pop() throws IOException {
         Pair<LocalTime,Patient> p = queue.peek();
         queue.poll();
-        Appointment app = appointmentManager.searchApp(LocalDate.now() , p.getValue().getId());
+        Appointment app = appointmentManager.searchApp(LocalDate.now() , p.getValue().getPatientID());
         return app;
     }
 

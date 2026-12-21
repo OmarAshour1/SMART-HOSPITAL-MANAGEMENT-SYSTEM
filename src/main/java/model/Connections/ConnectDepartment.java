@@ -18,7 +18,7 @@ public class ConnectDepartment extends Connection<Department> {
 
     @Override
     protected Department defaultValue() {
-        return Department
+        return null;
     }
 
     protected File getFolder() {
