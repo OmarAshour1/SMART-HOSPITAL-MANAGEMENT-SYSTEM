@@ -1,95 +1,158 @@
+
 package model.Core;
 
+import model.Enums.MedicationStatus;
 import model.Exceptions.ValidationException;
 
 import java.util.ArrayList;
 
-public class Medication implements Priceable{
-    private String Name;
-    private double cost;
-    private int count;
-    private boolean Instock;
-    private ArrayList<String>Errors;
-    protected Medication(String name, double cost, int count){
-        if(name==null)
-            Errors.add("Name");
-        else
-            this.Name=name;
-        if(cost<=0)
-            Errors.add("Cost");
-        else
-            this.cost=cost;
-        if(count<0)
-            Errors.add("Count");
-        else
-            this.count=count;
-        if(!Errors.isEmpty())
-            throw new ValidationException(Errors);
-        if(count!=0)
-            this.Instock=true;
-        else
-            this.Instock=false;
+public class Medication implements Priceable {
+
+    private String name;
+    private String category;
+    private int stock;
+    private int reorderLevel;
+    private double unitPrice;
+    private MedicationStatus status;
+
+    public Medication(String name, String category,
+                      int stock, int reorderLevel, double unitPrice) {
+
+        ArrayList<String> errors = new ArrayList<>();
+
+        if (name == null || name.trim().isEmpty())
+            errors.add("Name");
+
+        if (category == null || category.trim().isEmpty())
+            errors.add("Category");
+
+        if (stock < 0)
+            errors.add("Stock");
+
+        if (reorderLevel < 0)
+            errors.add("Reorder Level");
+
+        if (!Double.isFinite(unitPrice) || unitPrice <= 0)
+            errors.add("Unit Price");
+
+        if (!errors.isEmpty())
+            throw new ValidationException(errors);
+
+        this.name = name.trim();
+        this.category = category.trim();
+        this.stock = stock;
+        this.reorderLevel = reorderLevel;
+        this.unitPrice = unitPrice;
+
+        updateStatus();
     }
+
+    // Getters
 
     public String getName() {
-        return Name;
+        return name;
     }
 
-    public boolean isInstock() {
-        return Instock;
+    public String getCategory() {
+        return category;
     }
 
-    public int getCount() {
-        return count;
+    public int getStock() {
+        return stock;
     }
 
-    public double getCost() {
-        return cost;
+    public int getReorderLevel() {
+        return reorderLevel;
     }
 
-    public Boolean setName(String name) {
-        if(name==null)
+    public double getUnitPrice() {
+        return unitPrice;
+    }
+
+    public MedicationStatus getStatus() {
+        return status;
+    }
+
+    // Update Status
+
+    private void updateStatus() {
+        if (stock == 0)
+            status = MedicationStatus.OUT_OF_STOCK;
+
+        else if (stock <= reorderLevel)
+            status = MedicationStatus.LOW_STOCK;
+
+        else
+            status = MedicationStatus.IN_STOCK;
+    }
+
+    // Setters
+
+    public boolean setName(String name) {
+        if (name == null || name.trim().isEmpty())
             return false;
-        Name = name;
+
+        this.name = name.trim();
         return true;
     }
 
-    public Boolean checkInstock() {
-        this.Instock=this.count>0;
-        return this.Instock;
-    }
-
-
-
-    public Boolean addQuantity(int count) {
-        if(count<=0)
+    public boolean setCategory(String category) {
+        if (category == null || category.trim().isEmpty())
             return false;
-        this.count += count;
+
+        this.category = category.trim();
         return true;
     }
 
-    public Boolean setCost(double cost) {
-        if(cost<=0)
+    public boolean setUnitPrice(double unitPrice) {
+        if (!Double.isFinite(unitPrice) || unitPrice <= 0)
             return false;
-        this.cost = cost;
+
+        this.unitPrice = unitPrice;
         return true;
     }
 
-    public Boolean checkAvailability(int quantity){
-        return quantity<=this.count;
-    }
+    public boolean setReorderLevel(int reorderLevel) {
+        if (reorderLevel < 0)
+            return false;
 
-    public Boolean costStock(int quantity){
-        this.count-=quantity;
+        this.reorderLevel = reorderLevel;
+        updateStatus();
         return true;
     }
+
+    // Stock Management
+
+    public boolean addQuantity(int quantity) {
+        if (quantity <= 0 ||
+                quantity > Integer.MAX_VALUE - stock)
+            return false;
+
+        stock += quantity;
+        updateStatus();
+
+        return true;
+    }
+
+    public boolean checkAvailability(int quantity) {
+        return quantity > 0 && quantity <= stock;
+    }
+
+    public boolean costStock(int quantity) {
+        if (!checkAvailability(quantity))
+            return false;
+
+        stock -= quantity;
+        updateStatus();
+
+        return true;
+    }
+
     @Override
-    public double cost(int quantity){
-        if(!checkAvailability(quantity))
+    public double cost(int quantity) {
+        if (quantity <= 0 || !checkAvailability(quantity))
             return -1;
-        costStock(quantity);
-        checkInstock();
-        return quantity*this.cost;
-    }
 
+        return quantity * unitPrice;
+    }
 }
