@@ -1,7 +1,9 @@
 package model.People;
+import model.Connections.ConnectPatient;
 import model.Core.Medication;
 import model.Core.Operation;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.ArrayList;
@@ -109,8 +111,9 @@ public class Patient {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public void addHistory(PatientHistory h){
+    public void addHistory(PatientHistory h) throws IOException {
         history.put(h.getDate(),h);
+        new ConnectPatient(Integer.toString(patientID)).write(this);
     }
     public ArrayList<PatientHistory> getHistory(){
         ArrayList<PatientHistory> his = new ArrayList<>();

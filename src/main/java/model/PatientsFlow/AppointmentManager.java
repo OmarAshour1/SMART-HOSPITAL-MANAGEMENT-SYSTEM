@@ -72,7 +72,7 @@ public class AppointmentManager {
 
         Map<String , Appointment> a = getDayAppointments(date);
 
-        int id = p.getId();
+        int id = p.getPatientID();
 
         Appointment app = new Appointment(ts , o , p , d , date , id) ;
 
@@ -102,7 +102,7 @@ public class AppointmentManager {
         setFreeSlots(app.getDate() , m);
 
         Map<String , Appointment> newA = getDayAppointments(newDate);
-        int id = app.getPatient().getId();
+        int id = app.getPatient().getPatientID();
 
         app.setId(id);
         app.changeAppointment(newDate , newTs);

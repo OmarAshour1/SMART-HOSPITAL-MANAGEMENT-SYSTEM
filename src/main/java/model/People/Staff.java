@@ -24,8 +24,6 @@ public abstract class Staff extends Person{
             this.Salary=salary;
         this.UserName=UserName;
         this.Password=Password;
-        Map<String, Account> accounts = new ConnectUsers().read();
-        accounts.put(UserName , new Account(role , id));
     }
 
     public Boolean setSalary(double salary) {

@@ -1,13 +1,17 @@
 package model.Manager;
 
 import model.Connections.*;
+import model.Enums.OperationsNames;
 import model.Enums.Role;
 import model.Login.Account;
 import model.Login.Login;
+import model.PatientsFlow.Appointment;
+import model.PatientsFlow.TimeSlot;
 import model.People.*;
 
 import java.io.IOException;
 import java.lang.reflect.Array;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Manager {
@@ -40,10 +44,63 @@ public class Manager {
         user = null;
     }
 
-    public void constructNewPatient(){
-
+    //-----------------------------------------Receptionist responsibilities--------------------------------
+    public void constructNewPatient(String name, String phone, String address,
+                                    LocalDate dateOfBirth) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        ((Receptionist) user).createNewPatient(name , phone , address , dateOfBirth);
     }
 
+    public ArrayList<TimeSlot> getFreeTimeSlotsOfDoctor(LocalDate date , int id) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        return ((Receptionist) user).getFreeTimeSlotsForDoctor(date , Integer.toString(id));
+    }
+
+    public Boolean makeANewAppointment(TimeSlot ts, OperationsNames opName, int patientID, Doctor d, LocalDate date) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        return ((Receptionist) user).makeNewAppointment(ts , opName , patientID , d , date);
+    }
+
+    public void updateAnAppointment(LocalDate date , int patientId , LocalDate newDate , TimeSlot newTs) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        ((Receptionist) user).editAppointment(date , patientId , newDate , newTs);
+    }
+
+    public void cancelAnAppointment(LocalDate date , int patientId) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        ((Receptionist) user).unbookAppointment(date , patientId);
+    }
+
+    public void checkInPatient(int doctorId , int patientId) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        ((Receptionist) user).checkIn(doctorId , patientId);
+    }
+
+    public Appointment callAPatient(int id) throws IOException {
+        if(!(user instanceof Receptionist)){
+            throw new SecurityException("Only an Receptionist can add staff");
+        }
+        return ((Receptionist) user).callPatient(id);
+    }
+
+
+    //-------------------------------------Doctor Responsibilities----------------------------------
+    //make prescribtion
+    //make history
+
+    public
 
 
 }
