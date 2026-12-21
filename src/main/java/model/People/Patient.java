@@ -1,6 +1,9 @@
 
 package model.People;
 
+import model.Core.Medication;
+import model.Core.Operation;
+
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.ArrayList;
@@ -8,6 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Patient {
+
     private static int nextID = 1001;
     private final String patientID;
     private String name;
@@ -16,15 +20,15 @@ public class Patient {
     private LocalDate dateOfBirth;
     private String emergencyContact;
     private boolean active;
-    private Map<String, Double> medicalStatus = new HashMap<>();
-    private Map<String, String> medicalInfo = new HashMap<>();
-    private ArrayList<Medication> medicines = new ArrayList<>();
-    private ArrayList<Operation> operations = new ArrayList<>();
+
+    private final Map<String, Double> medicalStatus = new HashMap<>();
+    private final Map<String, String> medicalInfo = new HashMap<>();
+    private final ArrayList<Medication> medicines = new ArrayList<>();
+    private final ArrayList<Operation> operations = new ArrayList<>();
+
     public Patient(String name, String phone, String address,
                    LocalDate dateOfBirth, String emergencyContact) {
-
         validate(name, phone, address, dateOfBirth, emergencyContact);
-
         this.patientID = "P-" + nextID++;
         this.name = name.trim();
         this.phone = phone;
@@ -33,9 +37,9 @@ public class Patient {
         this.emergencyContact = emergencyContact;
         this.active = true;
     }
+
     private void validate(String name, String phone, String address,
                           LocalDate dateOfBirth, String emergencyContact) {
-
         if (name == null || name.trim().isEmpty())
             throw new IllegalArgumentException("Invalid patient name");
 
@@ -52,6 +56,7 @@ public class Patient {
                 !emergencyContact.matches("\\d{7,15}"))
             throw new IllegalArgumentException("Invalid emergency contact");
     }
+
     public String getPatientID() {
         return patientID;
     }
@@ -95,6 +100,7 @@ public class Patient {
     public ArrayList<Operation> getOperations() {
         return new ArrayList<>(operations);
     }
+
     public void setName(String name) {
         if (name == null || name.trim().isEmpty())
             throw new IllegalArgumentException("Invalid patient name");
@@ -122,6 +128,7 @@ public class Patient {
 
         this.dateOfBirth = dateOfBirth;
     }
+
     public void setEmergencyContact(String emergencyContact) {
         if (emergencyContact == null ||
                 !emergencyContact.matches("\\d{7,15}"))
@@ -129,12 +136,14 @@ public class Patient {
 
         this.emergencyContact = emergencyContact;
     }
+
     public void updateStatus(Map<String, Double> newStatus) {
         if (newStatus == null)
             throw new IllegalArgumentException("Status cannot be null");
 
         medicalStatus.putAll(newStatus);
     }
+
     public void updateMedicalInfo(Map<String, String> newInfo) {
         if (newInfo == null)
             throw new IllegalArgumentException("Medical information cannot be null");
@@ -163,6 +172,7 @@ public class Patient {
     public void deactivate() {
         active = false;
     }
+
     public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
     }
