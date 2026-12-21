@@ -1,4 +1,173 @@
 package model.People;
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Patient {
+    private static int nextID = 1001;
+    private final String patientID;
+    private String name;
+    private String phone;
+    private String address;
+    private LocalDate dateOfBirth;
+    private String emergencyContact;
+    private boolean active;
+    private Map<String, Double> medicalStatus = new HashMap<>();
+    private Map<String, String> medicalInfo = new HashMap<>();
+    private ArrayList<Medicine> medicines = new ArrayList<>();
+    private ArrayList<Operation> operations = new ArrayList<>();
+
+    public Patient(String name, String phone, String address,
+                   LocalDate dateOfBirth, String emergencyContact) {
+
+        validate(name, phone, address, dateOfBirth, emergencyContact);
+
+        this.patientID = "P-" + nextID++;
+        this.name = name;
+        this.phone = phone;
+        this.address = address;
+        this.dateOfBirth = dateOfBirth;
+        this.emergencyContact = emergencyContact;
+        this.active = true;
+    }
+    private void validate(String name, String phone, String address,
+                          LocalDate dateOfBirth, String emergencyContact) {
+
+        if (name == null || name.trim().isEmpty())
+            throw new IllegalArgumentException("Invalid patient name");
+
+        if (phone == null || !phone.matches("\\d{7,15}"))
+            throw new IllegalArgumentException("Invalid phone number");
+
+        if (address == null || address.trim().isEmpty())
+            throw new IllegalArgumentException("Invalid address");
+
+        if (dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now()))
+            throw new IllegalArgumentException("Invalid date of birth");
+
+        if (emergencyContact == null ||
+                !emergencyContact.matches("\\d{7,15}"))
+            throw new IllegalArgumentException("Invalid emergency contact");
+    }
+
+    // Getters
+    public String getPatientID() {
+        return patientID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public String getEmergencyContact() {
+        return emergencyContact;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public Map<String, Double> getMedicalStatus() {
+        return medicalStatus;
+    }
+
+    public Map<String, String> getMedicalInfo() {
+        return medicalInfo;
+    }
+
+    public ArrayList<Medicine> getMedicines() {
+        return medicines;
+    }
+
+    public ArrayList<Operation> getOperations() {
+        return operations;
+    }
+
+    public void setName(String name) {
+        if (name == null || name.trim().isEmpty())
+            throw new IllegalArgumentException("Invalid patient name");
+
+        this.name = name;
+    }
+
+    public void setPhone(String phone) {
+        if (phone == null || !phone.matches("\\d{7,15}"))
+            throw new IllegalArgumentException("Invalid phone number");
+
+        this.phone = phone;
+    }
+
+    public void setAddress(String address) {
+        if (address == null || address.trim().isEmpty())
+            throw new IllegalArgumentException("Invalid address");
+
+        this.address = address;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        if (dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now()))
+            throw new IllegalArgumentException("Invalid date of birth");
+
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public void setEmergencyContact(String emergencyContact) {
+        if (emergencyContact == null ||
+                !emergencyContact.matches("\\d{7,15}"))
+            throw new IllegalArgumentException("Invalid emergency contact");
+
+        this.emergencyContact = emergencyContact;
+    }
+    public void updateStatus(Map<String, Double> newStatus) {
+        if (newStatus == null)
+            throw new IllegalArgumentException("Status cannot be null");
+
+        medicalStatus.putAll(newStatus);
+    }
+
+    public void updateMedicalInfo(Map<String, String> newInfo) {
+        if (newInfo == null)
+            throw new IllegalArgumentException("Medical information cannot be null");
+
+        medicalInfo.putAll(newInfo);
+    }
+
+    public void addMedicine(Medicine medicine) {
+        if (medicine == null)
+            throw new IllegalArgumentException("Medicine cannot be null");
+
+        medicines.add(medicine);
+    }
+    public void addOperation(Operation operation) {
+        if (operation == null)
+            throw new IllegalArgumentException("Operation cannot be null");
+
+        operations.add(operation);
+    }
+
+    public void activate() {
+        active = true;
+    }
+
+    public void deactivate() {
+        active = false;
+    }
+
+    public int getAge() {
+        return Period.between(dateOfBirth, LocalDate.now()).getYears();
+    }
 }
