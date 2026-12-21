@@ -13,9 +13,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ConnectUsers extends Connection<Map<String , Account>> {
-    public ConnectUsers (String ID) throws IOException {
+    public ConnectUsers () throws IOException {
 
-        super(Path.of("data", "Accounts"), ID + ".json",
+        super(Path.of("data", "Accounts"), "Accounts" + ".json",
                 new TypeReference<Map<String , Account>>() {});
 
     }

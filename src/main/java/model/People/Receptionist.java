@@ -45,8 +45,9 @@ public class Receptionist extends Staff{
         new ConnectPatient(Integer.toString(p.getPatientID())).write(p);
     }
 
-    public void createNewPatient(int attributes) throws IOException { // Patient class is not done yet , just simulating
-        Patient p = new PatientBuilder().build(); // set values before building
+    public void createNewPatient(String name, String phone, String address,
+                                 LocalDate dateOfBirth) throws IOException { // Patient class is not done yet , just simulating
+        Patient p = new Patient(name , phone , address , dateOfBirth); // set values before building
         setPatientToDatabase(p);
     }
 
