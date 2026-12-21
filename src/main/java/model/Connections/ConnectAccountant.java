@@ -11,7 +11,7 @@ import java.nio.file.Path;
 public class ConnectAccountant extends Connection<Accountant>{
 
     public ConnectAccountant  (String patientID) throws IOException {
-        super(Path.of("data", "Patients"), patientID + ".json", new TypeReference<Accountant>(){});
+        super(Path.of("data", "Accountants"), patientID + ".json", new TypeReference<Accountant>(){});
 
     }
 

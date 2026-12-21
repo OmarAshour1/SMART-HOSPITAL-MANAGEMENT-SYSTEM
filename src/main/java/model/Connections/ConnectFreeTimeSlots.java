@@ -27,7 +27,7 @@ public class ConnectFreeTimeSlots extends Connection<Map<String , ArrayList<Time
     }
 
     protected File getFolder() {
-        return new File("data/TimeSlots");
+        return new File("data/FreeTimeSlots");
     }
 
 }
