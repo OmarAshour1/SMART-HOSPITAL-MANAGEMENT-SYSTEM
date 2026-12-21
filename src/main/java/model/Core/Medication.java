@@ -72,9 +72,6 @@ public class Medication implements Priceable {
     public MedicationStatus getStatus() {
         return status;
     }
-
-    // Update Status
-
     private void updateStatus() {
         if (stock == 0)
             status = MedicationStatus.OUT_OF_STOCK;
