@@ -1,10 +1,10 @@
 package model.Connections;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import model.People.Accountant;
 
 import java.io.File;
 import java.io.IOException;
@@ -63,7 +63,7 @@ public abstract class Connection<T> {
         mapper.writerFor(valueType).writeValue(databaseFile.toFile(), data);
     }
 
-    public ArrayList<T> loadAll() throws IOException {
+    public ArrayList<Accountant> loadAll() throws IOException {
         ArrayList<T>results=new ArrayList<>();
         File folder=this.getFolder();
         if(folder==null)

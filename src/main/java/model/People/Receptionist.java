@@ -7,6 +7,7 @@ import model.Core.Operation;
 import model.Enums.Gender;
 import model.Enums.OperationsNames;
 import model.Enums.Permissions;
+import model.Exceptions.ValidationException;
 import model.PatientsFlow.Appointment;
 import model.PatientsFlow.AppointmentManager;
 import model.PatientsFlow.DoctorQueue;
@@ -27,6 +28,8 @@ public class Receptionist extends Staff{
 
     public Receptionist(String name, Gender gender, int age, double salary,String UserName,String Password) {
         super(name, gender, age, salary,UserName,Password);
+        if(!Errors.isEmpty())
+            throw new ValidationException(Errors);
         appointmentManager = new AppointmentManager();
     }
 

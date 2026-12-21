@@ -51,9 +51,9 @@ public class Administrator extends Staff {
 
     }
 
-    public ArrayList<> viewReceptionist()throws IOException{
+    public ArrayList<Accountant> viewAccountant()throws IOException{
 
-        ConnectReceptionist proxy=new ConnectReceptionist();
+        ConnectAccountant proxy=new ConnectAccountant();
 
         return proxy.loadAll();
 
