@@ -26,7 +26,11 @@ public class Receptionist extends Staff{
             Arrays.asList(Permissions.Home,Permissions.PatientQueue,Permissions.Patient,Permissions.Appointments)
     );
 
-    public Receptionist(String name, Gender gender, int age, double salary,String UserName,String Password) {
+    public static ArrayList<Permissions> getPermissions() {
+        return permissions;
+    }
+
+    public Receptionist(String name, Gender gender, int age, double salary, String UserName, String Password) {
         super(name, gender, age, salary,UserName,Password);
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
@@ -41,8 +45,9 @@ public class Receptionist extends Staff{
         new ConnectPatient(Integer.toString(p.getPatientID())).write(p);
     }
 
-    public void createNewPatient(int attributes) throws IOException { // Patient class is not done yet , just simulating
-        Patient p = new PatientBuilder().build(); // set values before building
+    public void createNewPatient(String name, String phone, String address,
+                                 LocalDate dateOfBirth) throws IOException { // Patient class is not done yet , just simulating
+        Patient p = new Patient(name , phone , address , dateOfBirth); // set values before building
         setPatientToDatabase(p);
     }
 
