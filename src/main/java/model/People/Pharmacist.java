@@ -40,7 +40,7 @@ public class Pharmacist extends Staff{
 
         Map<String ,Double>res=new HashMap<>();
         double cost=0;
-        for(Pair<Medication,Integer> med:prscription){
+        for(Pair<Medication,Integer> med:prscription.getPrescription()){
             Medication medication=med.getKey();
             cost+=medication.cost(med.getValue());
             res.put(medication.getName(), (double) medication.getAvailable(med.getValue()));

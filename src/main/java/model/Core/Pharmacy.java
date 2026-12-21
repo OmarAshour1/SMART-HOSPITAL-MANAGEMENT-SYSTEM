@@ -16,6 +16,7 @@ public class Pharmacy {
 
     private Queue<Prescription>prescriptions;
 
+
     private Pharmacy(){
         cash=new HashMap<>();
         prescriptions=new ArrayDeque<Prescription>() {};

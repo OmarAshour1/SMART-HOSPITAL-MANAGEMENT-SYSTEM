@@ -18,17 +18,27 @@ public class Administrator extends Staff {
 
     private static  ArrayList<Permissions>permissions=new ArrayList<>(Arrays.asList(Permissions.Home,Permissions.Patient,Permissions.Appointments,
             Permissions.PatientQueue,Permissions.Billing,Permissions.Pharmacy,Permissions.Reports));
-    private static ArrayList<Patient>patients;
-
-    private static ArrayList<Staff>staff;
 
     private int ID;
 
     private static int cnt=0;
 
+    private ViewStrategy view;
+
     public Administrator(String name, Gender gender, int age, double salary, String UserName,
                          String Password, int ID) throws IOException {
         super(name, gender, age, salary, UserName, Password);
+        if(!Errors.isEmpty())
+            throw new ValidationException(Errors);
+        cnt++;
+        this.ID = cnt;
+    }
+
+    public static void setPermissions(ArrayList<Permissions> permissions) {
+        Administrator.permissions = permissions;
+    }
+
+    public void setID(int ID) {
         this.ID = ID;
 
         Map<String , Account> accounts = new ConnectUsers().read();
@@ -37,35 +47,29 @@ public class Administrator extends Staff {
 
     }
 
-    public ArrayList<Doctor> viewDoctors() throws IOException {
-
-        ConnectDoctor proxy=new ConnectDoctor();
-
-        return proxy.loadAll();
+    public void setView(ViewStrategy view) {
+        this.view = view;
     }
 
-    public ArrayList<Receptionist> viewReceptionist()throws IOException{
-
-        ConnectReceptionist proxy=new ConnectReceptionist();
-
-        return proxy.loadAll();
-
+    public ArrayList<Staff>viewStaff(){
+        if(view==null)
+            return new ArrayList<>();
+        return view.getData();
     }
 
-    public ArrayList<Accountant> viewAccountant()throws IOException{
-
-        ConnectAccountant proxy=new ConnectAccountant();
-
-        return proxy.loadAll();
-
+    public void updateStaff(Staff person){
+        if(view!=null&&person!=null)
+            view.update(person);
     }
 
-    public ArrayList<Accountant> viewAccountant()throws IOException{
+    public void deleteStaff(Staff person){
+        if(view!=null&&person!=null)
+            view.delete(person);
+    }
 
-        ConnectAccountant proxy=new ConnectAccountant();
-
-        return proxy.loadAll();
-
+    public void addStaff(Staff person){
+        if(view!=null&&person!=null)
+            view.add(person);
     }
 
 }
