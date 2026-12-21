@@ -25,7 +25,11 @@ public class Receptionist extends Staff{
             Arrays.asList(Permissions.Home,Permissions.PatientQueue,Permissions.Patient,Permissions.Appointments)
     );
 
-    public Receptionist(String name, Gender gender, int age, double salary,String UserName,String Password) {
+    public static ArrayList<Permissions> getPermissions() {
+        return permissions;
+    }
+
+    public Receptionist(String name, Gender gender, int age, double salary, String UserName, String Password) {
         super(name, gender, age, salary,UserName,Password);
         appointmentManager = new AppointmentManager();
     }
