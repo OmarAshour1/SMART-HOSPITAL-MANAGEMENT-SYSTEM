@@ -30,6 +30,10 @@ public abstract class Staff extends Person{
         return true;
     }
 
+    public boolean checkPassword(String password) {
+        return Password != null && Password.equals(password);
+    }
+
 
     public void setLogedIn(Boolean logedIn) {
         LogedIn = logedIn;

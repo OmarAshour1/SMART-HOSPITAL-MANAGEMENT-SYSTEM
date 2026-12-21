@@ -17,9 +17,13 @@ public class ConnectDoctor extends Connection<Doctor> {
 
     }
 
+    public ConnectDoctor(){
+        super(new TypeReference<Doctor>() {});
+    };
+
     @Override
     protected File getFolder() {
-        return new File("data/doctors");
+        return new File("data/Doctors");
     }
 
     @Override
