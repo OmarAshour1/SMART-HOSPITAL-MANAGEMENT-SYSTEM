@@ -1,0 +1,46 @@
+package model.Adminflow;
+
+import model.Manager.Manager;
+import model.People.Accountant;
+import model.People.Doctor;
+import model.People.Staff;
+
+import java.util.ArrayList;
+
+public class ViewAccountant implements ViewStrategy{
+    Manager manager;
+
+    public ViewAccountant(){
+        this.manager=new Manager();
+    }
+
+    @Override
+
+    public ArrayList<Staff> getData() {
+        return manager.getAccountant;
+    }
+
+    @Override
+
+    public void update(Staff staff) {
+        if(staff instanceof Accountant)
+            manager.updateAccountant(staff);
+    }
+
+    @Override
+
+    public void delete(Staff staff) {
+        if(staff instanceof Accountant){
+            Manager.getAccountant.remove(staff);
+        }
+
+    }
+
+    @Override
+    // the manger will call this function and manger only updated the files
+    public void add(Staff staff) {
+        if(staff instanceof Accountant){
+            Manager.getAccountant.add(staff);
+        }
+    }
+}
