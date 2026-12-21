@@ -3,6 +3,7 @@ package model.Core;
 import model.Exceptions.ValidationException;
 
 import java.util.ArrayList;
+import java.util.Map;
 
 public class Medication implements Priceable{
     private String Name;
@@ -10,6 +11,7 @@ public class Medication implements Priceable{
     private int count;
     private boolean Instock;
     private ArrayList<String>Errors;
+    private Map<String, Double>res;
     protected Medication(String name, double cost, int count){
         if(name==null)
             Errors.add("Name");
@@ -59,8 +61,6 @@ public class Medication implements Priceable{
         return this.Instock;
     }
 
-
-
     public Boolean addQuantity(int count) {
         if(count<=0)
             return false;
@@ -75,8 +75,12 @@ public class Medication implements Priceable{
         return true;
     }
 
-    public Boolean checkAvailability(int quantity){
-        return quantity<=this.count;
+    public int getAvailable(int quantity){
+
+        if(this.count<=quantity)
+            return count;
+
+        return quantity;
     }
 
     public Boolean costStock(int quantity){
@@ -85,11 +89,18 @@ public class Medication implements Priceable{
     }
     @Override
     public double cost(int quantity){
-        if(!checkAvailability(quantity))
-            return -1;
-        costStock(quantity);
+        // ana 3almy ana 3aref
+
+        costStock(getAvailable(quantity));
+
         checkInstock();
-        return quantity*this.cost;
+
+        return getAvailable(quantity)*this.cost;
     }
 
+    public double getChange(int quantity){
+        if(this.count<quantity)
+            return quantity-this.count;
+        return 0;
+    }
 }

@@ -1,8 +1,14 @@
 package model.People;
 
+import javafx.util.Pair;
 import model.Core.Department;
+import model.Core.Medication;
+import model.Core.Pharmacy;
 import model.Enums.Gender;
 import model.Exceptions.ValidationException;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Pharmacist extends Staff{
     private int ID;
@@ -15,5 +21,22 @@ public class Pharmacist extends Staff{
             throw new ValidationException(Errors);
         count++;
         this.ID = count;
+    }
+
+    public Map<String,Double> dispensePrescription(){
+
+        Pharmacy pharmacy=Pharmacy.makePharmacy();
+
+        Prscription prscription=pharmacy.getNextPrescription();
+
+        Map<String ,Double>res=new HashMap<>();
+        double cost=0;
+        for(Pair<Medication,Integer> med:prscription){
+            Medication medication=med.getKey();
+            cost+=medication.cost(med.getValue());
+            res.put(medication.getName(), (double) medication.getAvailable(med.getValue()));
+        }
+        res.put("TotalCost",cost);
+        return res;
     }
 }
