@@ -16,8 +16,18 @@ import java.util.ArrayList;
 public abstract class Connection<T> {
     private final ObjectMapper mapper;
 
-    private final Path databaseFile;
-    private final TypeReference<T> valueType;
+    private  Path databaseFile;
+    private  TypeReference<T> valueType;
+
+    protected Connection(TypeReference<T> typeRef){
+        mapper = new ObjectMapper()
+                .registerModule(new JavaTimeModule())
+                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+                .enable(SerializationFeature.INDENT_OUTPUT)
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        valueType=typeRef;
+
+    };
 
     protected Connection(Path filePath, String filename ,TypeReference<T> typeRef) throws IOException {
         this.valueType = typeRef;

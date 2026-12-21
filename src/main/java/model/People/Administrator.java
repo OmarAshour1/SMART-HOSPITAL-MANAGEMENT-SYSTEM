@@ -1,9 +1,12 @@
 package model.People;
 
+import model.Connections.ConnectAccountant;
 import model.Connections.ConnectDoctor;
+import model.Connections.ConnectReceptionist;
 import model.Enums.Gender;
 import model.Enums.Permissions;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -25,8 +28,34 @@ public class Administrator extends Staff {
         this.ID = ID;
     }
 
-    public ArrayList<Doctor> viewDoctors(){
-        ConnectDoctor proxy=new ConnectDoctor()
+    public ArrayList<Doctor> viewDoctors() throws IOException {
+
+        ConnectDoctor proxy=new ConnectDoctor();
+
+        return proxy.loadAll();
+    }
+
+    public ArrayList<Receptionist> viewReceptionist()throws IOException{
+
+        ConnectReceptionist proxy=new ConnectReceptionist();
+
+        return proxy.loadAll();
+
+    }
+
+    public ArrayList<Accountant> viewAccountant()throws IOException{
+
+        ConnectAccountant proxy=new ConnectAccountant();
+
+        return proxy.loadAll();
+
+    }
+
+    public ArrayList<> viewReceptionist()throws IOException{
+
+        ConnectReceptionist proxy=new ConnectReceptionist();
+
+        return proxy.loadAll();
 
     }
 
