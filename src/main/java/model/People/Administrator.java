@@ -1,5 +1,6 @@
 package model.People;
 
+import model.Adminflow.ViewStrategy;
 import model.Connections.ConnectAccountant;
 import model.Connections.ConnectDoctor;
 import model.Connections.ConnectReceptionist;
@@ -7,6 +8,7 @@ import model.Connections.ConnectUsers;
 import model.Enums.Gender;
 import model.Enums.Permissions;
 import model.Enums.Role;
+import model.Exceptions.ValidationException;
 import model.Login.Account;
 
 import java.io.IOException;
@@ -26,12 +28,16 @@ public class Administrator extends Staff {
     private ViewStrategy view;
 
     public Administrator(String name, Gender gender, int age, double salary, String UserName,
-                         String Password, int ID) throws IOException {
+                         String Password) throws IOException {
         super(name, gender, age, salary, UserName, Password);
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
         cnt++;
         this.ID = cnt;
+
+        Map<String , Account> accounts = new ConnectUsers().read();
+        accounts.put(UserName , new Account(Role.Administrator , Integer.toString(ID)));
+        new ConnectUsers().write(accounts);
     }
 
     public static void setPermissions(ArrayList<Permissions> permissions) {
@@ -40,11 +46,6 @@ public class Administrator extends Staff {
 
     public void setID(int ID) {
         this.ID = ID;
-
-        Map<String , Account> accounts = new ConnectUsers().read();
-        accounts.put(UserName , new Account(Role.Administrator , Integer.toString(ID)));
-        new ConnectUsers().write(accounts);
-
     }
 
     public void setView(ViewStrategy view) {

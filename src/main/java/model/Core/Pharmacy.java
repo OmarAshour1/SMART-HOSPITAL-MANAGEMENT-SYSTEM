@@ -41,7 +41,7 @@ public class Pharmacy {
 
     public void load() throws IOException {
         ConnectPharmacy c = new ConnectPharmacy();
-        cash= c.read();
+        cash = c.read();
     }
 
     public Boolean addPrescription(Prescription p){
