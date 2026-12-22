@@ -23,7 +23,7 @@ public class Doctor extends Staff{
     );
     private  int ID;
     private static int count;
-    private ArrayList<TimeSlot> timeSlots;
+    private ArrayList<TimeSlot> timeSlots = new ArrayList<>();
     private DoctorQueue patients;
     private LocalTime start;
     private LocalTime end;

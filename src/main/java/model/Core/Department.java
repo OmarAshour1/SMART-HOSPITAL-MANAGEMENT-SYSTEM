@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class Department {
 
     private String Name;
-    private ArrayList<Doctor>Doctors;
+    private ArrayList<Doctor> Doctors = new ArrayList<>();
 
     protected Department(String Name){
         this.Name= Name;

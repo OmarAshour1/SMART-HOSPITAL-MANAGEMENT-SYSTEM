@@ -3,6 +3,7 @@ package model.People;
 import model.Connections.ConnectUsers;
 import model.Enums.Gender;
 import model.Enums.Permissions;
+import model.Exceptions.ValidationException;
 import model.Login.Account;
 
 import java.io.IOException;
@@ -18,10 +19,13 @@ public abstract class Staff extends Person{
     public Staff(String name, Gender gender, int age,double salary,String UserName,String Password) throws IOException {
         super(name, gender, age);
         this.LogedIn=false;
-        if(Salary<=0)
+        if(salary<=0)
             Errors.add("Salary");
         else
             this.Salary=salary;
+        if (!this.Errors.isEmpty()) {
+            throw new ValidationException(Errors);
+        }
         this.UserName=UserName;
         this.Password=Password;
     }

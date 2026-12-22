@@ -9,7 +9,7 @@ public class Person {
     private String Name;
     private int Age;
     private Gender gender;
-    protected ArrayList<String> Errors;
+    protected ArrayList<String> Errors = new ArrayList<>();
     public Person(String name, Gender gender, int age) {
         if(gender==null)
             Errors.add("Gender");
