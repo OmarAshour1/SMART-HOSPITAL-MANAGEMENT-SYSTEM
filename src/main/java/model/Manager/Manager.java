@@ -1,6 +1,7 @@
 package model.Manager;
 
 import model.Connections.*;
+import model.Core.Pharmacy;
 import model.Core.Prescription;
 import model.Enums.OperationsNames;
 import model.Enums.Role;
@@ -48,6 +49,36 @@ public class Manager {
         }
         return manager;
     }
+
+    public ArrayList<Administrator> getAdministrators() {
+        return administrators;
+    }
+
+    public ArrayList<Accountant> getAccountants() {
+        return accountants;
+    }
+
+    public ArrayList<Doctor> getDoctors() {
+        return doctors;
+    }
+
+    public ArrayList<Receptionist> getReceptionists() {
+        return receptionists;
+    }
+
+    public ArrayList<Pharmacist> getPharmacists() {
+        return pharmacists;
+    }
+
+    public Staff getUser() {
+        return user;
+    }
+
+    public Boolean getLoggedIn() {
+        return loggedIn;
+    }
+
+    //--------------------------------------Login module--------------------------------------------------------
 
     public void login(String username , String password , Role role) throws IOException {
         if(!loggedIn){
@@ -112,33 +143,6 @@ public class Manager {
         return ((Receptionist) user).callPatient(id);
     }
 
-    public ArrayList<Administrator> getAdministrators() {
-        return administrators;
-    }
-
-    public ArrayList<Accountant> getAccountants() {
-        return accountants;
-    }
-
-    public ArrayList<Doctor> getDoctors() {
-        return doctors;
-    }
-
-    public ArrayList<Receptionist> getReceptionists() {
-        return receptionists;
-    }
-
-    public ArrayList<Pharmacist> getPharmacists() {
-        return pharmacists;
-    }
-
-    public Staff getUser() {
-        return user;
-    }
-
-    public Boolean getLoggedIn() {
-        return loggedIn;
-    }
 
     //-------------------------------------Doctor Responsibilities----------------------------------
     //make prescribtion
@@ -158,6 +162,13 @@ public class Manager {
             throw new SecurityException("Only a Pharmacist can add staff");
         }
         return ((Pharmacist) user).dispensePrescription();
+    }
+
+    public Map<String,Double> updateTheStock(String name,int quantity) throws IOException {
+        if(!(user instanceof Pharmacist)){
+            throw new SecurityException("Only a Pharmacist can add staff");
+        }
+        return Pharmacy.makePharmacy().updateStock(name , quantity);
     }
 
     //-------------------------------------Billings------------------------------------------------------
@@ -264,6 +275,10 @@ public class Manager {
         requireAccountant();
         return billingService.getTotalUnpaidBalance();
     }
+
+    //--------------------------------------------------Administrator Responsibilities-------------------------------
+
+
 
 
 }
