@@ -278,6 +278,65 @@ public class Manager {
 
     //--------------------------------------------------Administrator Responsibilities-------------------------------
 
+    public ArrayList<Doctor>viewDoctors(){
+        return doctors;
+    }
+
+    public ArrayList<Receptionist>viewReceptionist(){
+        return receptionists;
+    }
+
+    public ArrayList<Accountant>viewAccountant(){
+        return accountants;
+    }
+
+    public ArrayList<Pharmacist>viewPharmacist(){
+        return pharmacists;
+    }
+
+    public Boolean addDoctor(Administrator administrator,Doctor doctor) throws IOException {
+        administrator.addStaff(doctor);
+        new ConnectDoctor(Integer.toString(doctor.getID())).write(doctor);
+        return true;
+    }
+
+    public Boolean addReceptionist(Administrator administrator,Receptionist receptionist) throws IOException {
+        administrator.addStaff(receptionist);
+        new ConnectReceptionist(Integer.toString(receptionist.getID())).write(receptionist);
+        return true;
+    }
+
+    public Boolean addAccountant(Administrator administrator,Accountant accountant) throws IOException {
+        administrator.addStaff(accountant);
+        new ConnectAccountant(Integer.toString(accountant.getId())).write(accountant);
+        return true;
+    }
+    public Boolean addPharmacist(Administrator administrator,Pharmacist pharmacist) throws IOException {
+        administrator.addStaff(pharmacist);
+        new ConnectPharmacist(Integer.toString(pharmacist.getID())).write(pharmacist);
+        return true;
+    }
+
+    public Boolean modifyDoctor(Administrator administrator,Doctor doctor) throws IOException {
+        administrator.updateStaff(doctor);
+        new ConnectDoctor(Integer.toString(doctor.getID())).write(doctor);
+        return true;
+    }
+    public Boolean modifyReceptionist(Administrator administrator,Receptionist receptionist) throws IOException {
+        administrator.updateStaff(receptionist);
+        new ConnectReceptionist(Integer.toString(receptionist.getID())).write(receptionist);
+        return true;
+    }
+    public Boolean modifyAccountant(Administrator administrator,Accountant accountant) throws IOException {
+        administrator.updateStaff(accountant);
+        new ConnectAccountant(Integer.toString(accountant.getId())).write(accountant);
+        return true;
+    }
+    public Boolean modifyPharmacist(Administrator administrator,Pharmacist pharmacist) throws IOException {
+        administrator.updateStaff(pharmacist);
+        new ConnectPharmacist(Integer.toString(pharmacist.getID())).write(pharmacist);
+        return true;
+    }
 
 
 

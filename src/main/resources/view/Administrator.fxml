@@ -44,7 +44,6 @@
 
             <Button style="-fx-background-color: #4A6B53; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 18; -fx-cursor: hand;" text="+ Add" />
             <Button style="-fx-background-color: #FFFFFF; -fx-text-fill: #242925; -fx-border-color: #D5CEBF; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 8 16; -fx-cursor: hand;" text="Edit" />
-            <Button style="-fx-background-color: #FCECEC; -fx-text-fill: #B42318; -fx-border-color: #F3C2C2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 13px; -fx-padding: 8 16; -fx-cursor: hand;" text="Delete" />
         </HBox>
 
         <!-- Staff Table (Select a row to Edit or Delete) -->
