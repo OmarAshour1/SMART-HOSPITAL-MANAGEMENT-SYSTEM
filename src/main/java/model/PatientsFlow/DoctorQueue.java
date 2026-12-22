@@ -31,8 +31,4 @@ public class DoctorQueue {
         return app;
     }
 
-
-
-
-
 }
