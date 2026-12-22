@@ -1,15 +1,11 @@
-
 package model.People;
-
 import model.Core.Medication;
 import model.Core.Operation;
-
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-
 public class Patient {
 
     private static int nextID = 1001;

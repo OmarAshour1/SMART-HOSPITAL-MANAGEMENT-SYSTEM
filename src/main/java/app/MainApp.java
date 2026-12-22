@@ -1,3 +1,4 @@
+
 package app;
 
 import javafx.application.Application;
@@ -18,24 +19,31 @@ public class MainApp extends Application {
         primaryStage = stage;
         primaryStage.setTitle("Balto - Hospital Management System");
 
-        showScreen("/view/LoginView.fxml", 960, 620);
+        showScreen("/view/login.fxml", 960, 620);
 
         primaryStage.setMinWidth(900);
         primaryStage.setMinHeight(600);
         primaryStage.show();
     }
 
-    public static void showScreen(String fxmlPath, double width, double height) throws IOException {
+    public static void showScreen(String fxmlPath, double width, double height)
+            throws IOException {
+
         URL fxmlUrl = MainApp.class.getResource(fxmlPath);
+
         if (fxmlUrl == null) {
-            throw new IllegalStateException("FXML file not found: " + fxmlPath);
+            throw new IllegalStateException(
+                    "FXML file not found: " + fxmlPath
+            );
         }
 
         Parent root = FXMLLoader.load(fxmlUrl);
         Scene scene = new Scene(root, width, height);
 
         URL cssUrl = MainApp.class.getResource("/Style/Style.css");
-        if (cssUrl != null && !scene.getStylesheets().contains(cssUrl.toExternalForm())) {
+
+        if (cssUrl != null &&
+                !scene.getStylesheets().contains(cssUrl.toExternalForm())) {
             scene.getStylesheets().add(cssUrl.toExternalForm());
         }
 

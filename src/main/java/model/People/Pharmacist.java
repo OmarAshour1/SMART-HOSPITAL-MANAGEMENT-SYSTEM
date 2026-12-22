@@ -1,42 +1,65 @@
+
 package model.People;
 
-import javafx.util.Pair;
-import model.Core.Department;
 import model.Core.Medication;
 import model.Core.Pharmacy;
+import model.Core.Prescription;
 import model.Enums.Gender;
 import model.Exceptions.ValidationException;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class Pharmacist extends Staff{
-    private int ID;
-    private static int count;
+public class Pharmacist extends Staff {
+
+    private final int ID;
+    private static int count = 0;
 
     public Pharmacist(String name, Gender gender, int age, double salary,
                       String UserName, String Password) {
+
         super(name, gender, age, salary, UserName, Password);
-        if(!Errors.isEmpty())
+
+        if (!Errors.isEmpty())
             throw new ValidationException(Errors);
-        count++;
-        this.ID = count;
+
+        this.ID = ++count;
     }
 
-    public Map<String,Double> dispensePrescription(){
+    public Map<String, Double> dispensePrescription(
+            Prescription prescription, Pharmacy pharmacy) {
 
-        Pharmacy pharmacy=Pharmacy.makePharmacy();
+        if (prescription == null || pharmacy == null)
+            throw new IllegalArgumentException("Invalid prescription or pharmacy!");
 
-        Prscription prscription=pharmacy.getNextPrescription();
+        Map<String, Double> result = new HashMap<>();
+        double totalCost = 0;
 
-        Map<String ,Double>res=new HashMap<>();
-        double cost=0;
-        for(Pair<Medication,Integer> med:prscription){
-            Medication medication=med.getKey();
-            cost+=medication.cost(med.getValue());
-            res.put(medication.getName(), (double) medication.getAvailable(med.getValue()));
+        for (var med : prescription.getPrescription()) {
+
+            Medication prescribedMedication = med.getKey();
+            int quantity = med.getValue();
+
+            Medication medication =
+                    pharmacy.searchMedication(prescribedMedication.getName());
+
+            if (medication == null ||
+                    !pharmacy.checkAvailability(medication.getName(), quantity)) {
+
+                result.put(prescribedMedication.getName(), -1.0);
+                continue;
+            }
+
+            double cost = pharmacy.calculateCost(medication.getName(), quantity);
+
+            if (pharmacy.dispenseMedication(medication.getName(), quantity)) {
+                result.put(medication.getName(), cost);
+                totalCost += cost;
+            }
         }
-        res.put("TotalCost",cost);
-        return res;
+
+        result.put("TotalCost", totalCost);
+
+        return result;
     }
 }

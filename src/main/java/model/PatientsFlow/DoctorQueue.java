@@ -1,37 +1,44 @@
+
 package model.PatientsFlow;
 
 import javafx.util.Pair;
 import model.People.Patient;
 
-import java.sql.Time;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Comparator;
 import java.util.PriorityQueue;
-import java.util.Queue;
 
 public class DoctorQueue {
-    private PriorityQueue<Pair<LocalTime,Patient>> queue;
+
+    private final PriorityQueue<Pair<LocalTime, Patient>> queue;
     private final AppointmentManager appointmentManager = new AppointmentManager();
 
-    public DoctorQueue(){
-        PriorityQueue<Pair<LocalTime, Patient>> queue =
-                new PriorityQueue<>(Comparator.comparing(Pair::getKey));
+    public DoctorQueue() {
+        queue = new PriorityQueue<>(Comparator.comparing(Pair::getKey));
     }
 
-    public void push(Appointment appointment){
-        queue.offer(new Pair<> (appointment.getTimeSlot().getStart() , appointment.getPatient()));
+    public void push(Appointment appointment) {
+        queue.offer(new Pair<>(
+                appointment.getTimeSlot().getStart(),
+                appointment.getPatient()
+        ));
     }
 
-    public Appointment pop(){
-        Pair<LocalTime,Patient> p = queue.peek();
-        queue.poll();
-        Appointment app = appointmentManager.searchApp(LocalDate.now() , p.getValue().getId());
-        return app;
+    public Appointment pop() throws IOException {
+        if (queue.isEmpty()) {
+            return null;
+        }
+
+        Pair<LocalTime, Patient> p = queue.poll();
+
+        String patientID = p.getValue().getPatientID();
+        int numericID = Integer.parseInt(patientID.substring(2));
+
+        return appointmentManager.searchApp(
+                LocalDate.now(),
+                numericID
+        );
     }
-
-
-
-
-
 }

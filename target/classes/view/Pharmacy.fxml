@@ -1,0 +1,253 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.PharmacyController"
+      spacing="20"
+      styleClass="billing-root"
+      stylesheets="@../Style/Style.css">
+
+    <padding>
+        <Insets top="28" right="32" bottom="28" left="32"/>
+    </padding>
+
+    <!-- HEADER -->
+    <VBox spacing="6">
+        <Label text="PHARMACY MANAGEMENT"
+               styleClass="ph-header-tag"/>
+
+        <Label text="Pharmacy &amp; Inventory"
+               styleClass="page-title"/>
+
+        <Label text="Manage medications, monitor stock levels, and keep inventory up to date."
+               styleClass="ph-header-caption"/>
+    </VBox>
+
+    <!-- STATISTICS -->
+    <HBox spacing="16">
+
+        <VBox onMouseClicked="#handleTotalCardClick"
+              styleClass="ph-kpi-card"
+              HBox.hgrow="ALWAYS"
+              spacing="10">
+
+            <Label text="TOTAL MEDICATIONS"
+                   styleClass="ph-kpi-label"/>
+
+            <Label fx:id="totalMedicinesLabel"
+                   text="0"
+                   styleClass="ph-kpi-value"/>
+
+            <Label text="All registered medications"
+                   styleClass="ph-kpi-description"/>
+        </VBox>
+
+        <VBox onMouseClicked="#handleLowStockCardClick"
+              styleClass="ph-kpi-card"
+              HBox.hgrow="ALWAYS"
+              spacing="10">
+
+            <Label text="LOW STOCK"
+                   styleClass="ph-kpi-label"/>
+
+            <Label fx:id="lowStockLabel"
+                   text="0"
+                   styleClass="ph-kpi-value-warning"/>
+
+            <Label text="Require stock monitoring"
+                   styleClass="ph-kpi-description"/>
+        </VBox>
+
+        <VBox onMouseClicked="#handleOutOfStockCardClick"
+              styleClass="ph-kpi-card"
+              HBox.hgrow="ALWAYS"
+              spacing="10">
+
+            <Label text="OUT OF STOCK"
+                   styleClass="ph-kpi-label"/>
+
+            <Label fx:id="outOfStockLabel"
+                   text="0"
+                   styleClass="ph-kpi-value-danger"/>
+
+            <Label text="Currently unavailable"
+                   styleClass="ph-kpi-description"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- INVENTORY -->
+    <VBox spacing="16"
+          styleClass="ph-inventory-card"
+          VBox.vgrow="ALWAYS">
+
+        <VBox spacing="5">
+            <Label text="Medication Inventory"
+                   styleClass="ph-section-title"/>
+
+            <Label text="Search, filter, and manage your pharmacy inventory."
+                   styleClass="ph-section-subtitle"/>
+        </VBox>
+
+        <Separator/>
+
+        <!-- SEARCH -->
+        <VBox spacing="7">
+
+            <Label text="Search Medication"
+                   styleClass="ph-field-label"/>
+
+            <HBox spacing="10">
+
+                <TextField fx:id="searchField"
+                           promptText="Search by medication name..."
+                           styleClass="ph-search-field"
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button text="Show All"
+                        onAction="#handleShowAll"
+                        styleClass="btn-secondary"/>
+
+            </HBox>
+        </VBox>
+
+        <!-- FILTERS -->
+        <VBox spacing="9">
+
+            <Label text="Inventory Status"
+                   styleClass="ph-field-label"/>
+
+            <HBox spacing="9">
+
+                <ToggleButton fx:id="allFilterButton"
+                              text="All"
+                              selected="true"
+                              onAction="#handleShowAll"
+                              styleClass="ph-filter-button"/>
+
+                <ToggleButton fx:id="inStockFilterButton"
+                              text="In Stock"
+                              onAction="#handleInStockFilter"
+                              styleClass="ph-filter-button"/>
+
+                <ToggleButton fx:id="lowStockFilterButton"
+                              text="Low Stock"
+                              onAction="#handleLowStockFilter"
+                              styleClass="ph-filter-button"/>
+
+                <ToggleButton fx:id="outOfStockFilterButton"
+                              text="Out of Stock"
+                              onAction="#handleOutOfStockFilter"
+                              styleClass="ph-filter-button"/>
+
+            </HBox>
+        </VBox>
+
+        <!-- ACTIONS -->
+        <HBox spacing="10"
+              alignment="CENTER_LEFT">
+
+            <Label text="Inventory Actions"
+                   styleClass="ph-section-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="+ Add Medication"
+                    onAction="#handleAddMedicine"
+                    styleClass="btn-primary"/>
+
+            <Button fx:id="addStockButton"
+                    text="Add Stock"
+                    onAction="#handleAddStock"
+                    styleClass="btn-secondary"
+                    disable="true"/>
+
+            <Button fx:id="removeMedicineButton"
+                    text="Remove"
+                    onAction="#handleRemoveMedicine"
+                    styleClass="btn-danger"
+                    disable="true"/>
+
+        </HBox>
+
+        <!-- TABLE HEADER -->
+        <HBox alignment="CENTER_LEFT">
+
+            <Label text="Medication Records"
+                   styleClass="ph-table-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Select a row to manage its stock"
+                   styleClass="ph-table-hint"/>
+
+        </HBox>
+
+        <!-- TABLE -->
+        <TableView fx:id="medicationTable"
+                   styleClass="ph-medication-table"
+                   VBox.vgrow="ALWAYS">
+
+            <placeholder>
+                <VBox alignment="CENTER"
+                      spacing="10">
+
+                    <Label text="No medications found"
+                           styleClass="ph-empty-title"/>
+
+                    <Label text="Add a medication or change your search filters."
+                           styleClass="ph-empty-description"/>
+
+                </VBox>
+            </placeholder>
+
+            <columns>
+
+                <TableColumn fx:id="nameColumn"
+                             text="Medication Name"
+                             prefWidth="190"/>
+
+                <TableColumn fx:id="categoryColumn"
+                             text="Category"
+                             prefWidth="140"/>
+
+                <TableColumn fx:id="stockColumn"
+                             text="Stock"
+                             prefWidth="90"/>
+
+                <TableColumn fx:id="reorderLevelColumn"
+                             text="Reorder Level"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="unitPriceColumn"
+                             text="Unit Price"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="statusColumn"
+                             text="Status"
+                             prefWidth="150"/>
+
+            </columns>
+
+        </TableView>
+
+        <!-- FEEDBACK -->
+        <HBox spacing="9"
+              alignment="CENTER_LEFT"
+              styleClass="ph-feedback-area">
+
+            <Label text="●"
+                   styleClass="ph-feedback-dot"/>
+
+            <Label fx:id="feedbackLabel"
+                   text="Pharmacy inventory is ready."
+                   styleClass="ph-feedback-text"/>
+
+        </HBox>
+
+    </VBox>
+
+</VBox>
