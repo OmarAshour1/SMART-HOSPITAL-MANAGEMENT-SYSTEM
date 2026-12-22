@@ -21,11 +21,12 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 public class Receptionist extends Staff{
 
     private int ID;
     private static int cnt = 0;
+    @JsonIgnore
     private AppointmentManager appointmentManager;
 
     private  static ArrayList<Permissions>permissions=new ArrayList<>(
@@ -58,7 +59,7 @@ public class Receptionist extends Staff{
     public int getID() {
         return ID;
     }
-
+    @JsonIgnore
     public AppointmentManager getAppointmentManager() {
         return appointmentManager;
     }

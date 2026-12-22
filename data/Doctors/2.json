@@ -1,0 +1,19 @@
+{
+  "gender" : "Female",
+  "timeSlots" : [ {
+    "start" : "10:00:00",
+    "end" : "11:00:00"
+  }, {
+    "start" : "11:00:00",
+    "end" : "12:00:00"
+  }, {
+    "start" : "12:00:00",
+    "end" : "13:00:00"
+  } ],
+  "start" : null,
+  "end" : null,
+  "id" : 2,
+  "status" : true,
+  "name" : "hasnaa",
+  "age" : 28
+}

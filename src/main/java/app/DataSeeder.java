@@ -9,8 +9,15 @@ import model.Login.Account;
 import model.People.*;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalTime;
-
+import java.util.List;
+import model.PatientsFlow.TimeSlot;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 public class DataSeeder {
     public static void main(String[] args) throws IOException {
         Administrator admin=new Administrator("Yara", Gender.Female,25,15000,"yarahazem2001@yahoo.com","20102001");
@@ -51,6 +58,22 @@ public class DataSeeder {
         new ConnectDoctor(Integer.toString(doc3.getID())).write(doc3);
         new ConnectReceptionist(Integer.toString(rep1.getID())).write(rep1);
 
-        
+        List<Doctor> doctors = List.of(doc1, doc2, doc3);
+
+        for (int day = 0; day < 30; day++) {
+            LocalDate date = LocalDate.now().plusDays(day);
+            Map<String, ArrayList<TimeSlot>> freeSlots = new HashMap<>();
+
+            for (Doctor doctor : doctors) {
+                ArrayList<TimeSlot> slots = new ArrayList<>();
+                for (TimeSlot template : doctor.getTimeSlots()) {
+                    // a fresh slot for every day, copied from the doctor's working hours
+                    slots.add(new TimeSlot(false, template.getStart(), template.getEnd()));
+                }
+                freeSlots.put(Integer.toString(doctor.getID()), slots);
+            }
+
+            new ConnectFreeTimeSlots(date).write(freeSlots);
+        }
     }
 }

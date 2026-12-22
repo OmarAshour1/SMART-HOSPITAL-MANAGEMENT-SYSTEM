@@ -15,6 +15,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class Doctor extends Staff{
 
@@ -24,6 +25,7 @@ public class Doctor extends Staff{
     private  int ID;
     private static int count;
     private ArrayList<TimeSlot> timeSlots = new ArrayList<>();
+    @JsonIgnore
     private DoctorQueue patients;
     private LocalTime start;
     private LocalTime end;
@@ -62,7 +64,7 @@ public class Doctor extends Staff{
     public LocalTime getStart() {
         return start;
     }
-
+    @JsonIgnore
     public DoctorQueue getPatients() {
         return patients;
     }
