@@ -48,4 +48,8 @@ public class Pharmacist extends Staff{
         res.put("TotalCost",cost);
         return res;
     }
+
+    public int getID() {
+        return ID;
+    }
 }

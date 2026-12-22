@@ -44,9 +44,8 @@ public class Administrator extends Staff {
         Administrator.permissions = permissions;
     }
 
-    public void setID(int ID) {
-        this.ID = ID;
-    }
+
+
 
     public void setView(ViewStrategy view) {
         this.view = view;
@@ -73,4 +72,11 @@ public class Administrator extends Staff {
             view.add(person);
     }
 
+    public int getID() {
+        return ID;
+    }
+
+    public ViewStrategy getView() {
+        return view;
+    }
 }

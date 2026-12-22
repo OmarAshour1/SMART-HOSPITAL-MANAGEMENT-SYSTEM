@@ -41,17 +41,16 @@ public class DataSeeder {
 
         Pharmacist pharme=new Pharmacist("lobna",Gender.Female,23,16000,"lobna1@yahoo.com","6666");
 
-        new ConnectPharmacist().write(pharme);
+        new ConnectPharmacist(Integer.toString(pharme.getID())).write(pharme);
         new ConnectPharmacy().write(pharm);
-        new ConnectAccountant().write(acc1);
-        new ConnectAdministrator().write(admin);
-        new ConnectPharmacist().write(pharme);
-        new ConnectDoctor().write(doc1);
-        new ConnectDoctor().write(doc2);
-        new ConnectDoctor().write(doc3);
-        new ConnectReceptionist(rep1.);
+        new ConnectAccountant(Integer.toString(acc1.getId())).write(acc1);
+        new ConnectAdministrator(Integer.toString(admin.getID())).write(admin);
 
+        new ConnectDoctor(Integer.toString(doc1.getID())).write(doc1);
+        new ConnectDoctor(Integer.toString(doc2.getID())).write(doc2);
+        new ConnectDoctor(Integer.toString(doc3.getID())).write(doc3);
+        new ConnectReceptionist(Integer.toString(rep1.getID())).write(rep1);
 
-        System.out.println("Done! Files created successfully.");
+        
     }
 }

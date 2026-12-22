@@ -5,30 +5,31 @@ import model.People.Doctor;
 import model.People.Pharmacist;
 import model.People.Staff;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class ViewPharmacist implements ViewStrategy {
 
     Manager manager;
-    public ViewPharmacist(){
-        this.manager=new Manager();
+    public ViewPharmacist() throws IOException {
+        this.manager= Manager.buildManger();
     }
 
     @Override
     public ArrayList<Staff> getData() {
-        return manager.getPharmacist;
+        return new ArrayList<>(manager.getPharmacists());
     }
 
     @Override
     public void update(Staff staff) {
         if(staff instanceof Pharmacist)
-            manager.updatePharmacist(staff);
+            manager.updatePharmacist((Pharmacist)staff);
     }
 
     @Override
     public void delete(Staff staff) {
         if(staff instanceof Pharmacist){
-            Manager.getPharmacist().remove(staff);
+            Manager.getPharmacist().remove((Pharmacist)staff);
         }
 
     }
@@ -36,7 +37,7 @@ public class ViewPharmacist implements ViewStrategy {
     @Override
     public void add(Staff staff) {
         if(staff instanceof Pharmacist){
-            Manager.getPharmacist().add(staff);
+            Manager.getPharmacist().add((Pharmacist)staff);
         }
 
     }
