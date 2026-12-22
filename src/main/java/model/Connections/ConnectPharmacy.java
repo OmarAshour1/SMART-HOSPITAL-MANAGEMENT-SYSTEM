@@ -2,6 +2,8 @@ package model.Connections;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import model.Core.Medication;
+import model.Core.Pharmacy;
+import model.People.Pharmacist;
 
 import java.io.File;
 import java.io.IOException;
@@ -9,15 +11,15 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-public class ConnectPharmacy extends Connection<Map<String , Medication>> {
+public class ConnectPharmacy extends Connection<Pharmacy> {
 
     public ConnectPharmacy  () throws IOException {
-        super(Path.of("data","Pharmacy"), "Pharmacy" + ".json", new TypeReference<Map<String , Medication>>(){});
+        super(Path.of("data","Pharmacy"), "Pharmacy" + ".json", new TypeReference<Pharmacy>(){});
     }
 
     @Override
-    protected Map<String , Medication> defaultValue() {
-        return new HashMap<>();
+    protected Pharmacy defaultValue() {
+        return Pharmacy.makePharmacy();
     }
 
     protected File getFolder() {

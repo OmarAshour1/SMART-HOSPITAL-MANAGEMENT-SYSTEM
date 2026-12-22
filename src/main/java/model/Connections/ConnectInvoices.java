@@ -22,7 +22,7 @@ public class ConnectInvoices extends Connection<ArrayList<Invoice>> {
 
     @Override
     protected File getFolder() {
-        return new File("data/Invoices");
+        return new File("data/Billing");
     }
 
 }

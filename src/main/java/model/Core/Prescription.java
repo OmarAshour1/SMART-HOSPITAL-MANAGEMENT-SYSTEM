@@ -21,4 +21,7 @@ public class Prescription {
         return true;
     }
 
+    public ArrayList<Pair<Medication, Integer>> getPrescription() {
+        return prescription;
+    }
 }

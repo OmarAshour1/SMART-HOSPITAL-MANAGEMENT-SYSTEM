@@ -11,7 +11,7 @@ import java.nio.file.Path;
 public class ConnectAdministrator extends Connection<Administrator> {
 
     public ConnectAdministrator(String AdministratorID) throws IOException {
-        super(Path.of("data", "Patients"), AdministratorID + ".json", new TypeReference<Administrator>(){});
+        super(Path.of("data", "Administrators"), AdministratorID + ".json", new TypeReference<Administrator>(){});
 
     }
 
@@ -26,6 +26,6 @@ public class ConnectAdministrator extends Connection<Administrator> {
 
     @Override
     protected File getFolder() {
-        return new File("data/Administrator");
+        return new File("data/Administrators");
     }
 }

@@ -1,14 +1,16 @@
 package model.People;
 
-import model.Core.Department;
-import model.Core.Operation;
-import model.Core.Medication;
+import model.Connections.ConnectUsers;
+import model.Core.*;
 import model.Enums.Gender;
 import model.Enums.Permissions;
+import model.Enums.Role;
 import model.Exceptions.ValidationException;
+import model.Login.Account;
 import model.PatientsFlow.DoctorQueue;
 import model.PatientsFlow.TimeSlot;
 
+import java.io.IOException;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -29,7 +31,7 @@ public class Doctor extends Staff{
     private Boolean Active;
 
     public Doctor(String name, Gender gender, int age, double salary,
-                   LocalTime start,LocalTime end,String UserName,String Password) {
+                   LocalTime start,LocalTime end,String UserName,String Password) throws IOException {
         super(name, gender, age, salary,UserName,Password);
         count++;
         this.ID =count;
@@ -41,6 +43,10 @@ public class Doctor extends Staff{
             this.timeSlots.add(new TimeSlot(false,start,start.plusHours(1)));
             start=start.plusHours(1);
         }
+
+        Map<String , Account> accounts = new ConnectUsers().read();
+        accounts.put(UserName , new Account(Role.Doctor , Integer.toString(ID)));
+        new ConnectUsers().write(accounts);
 
         this.Active=true;
     }
@@ -85,14 +91,12 @@ public class Doctor extends Staff{
         this.Active=active;
     }
     // we should sent the history object
-    public Boolean completeVisit(Map<String, Double>measurements, String Diagnosis,
-                                 String notes, ArrayList<Medication>prescriptions, ArrayList<Operation>operations){
 
-        //patient.updateStatus() //  Aslam must contain the map of measurements and all this updated;
+    public Boolean completeVisit(PatientHistory ph , Prescription prescription) throws IOException {
+        if(current == null)return false;
+        current.addHistory(ph);
 
-        //Pharamcy.updatestock(prescriptions) // yassin must loop to all the prescriptions and update it using update
-        //stock method in the prescription class now the question we make the pharmacist as attribute or make it as static method but it bad
-
+        Pharmacy.makePharmacy().addPrescription(prescription);
         return true;
     }
 

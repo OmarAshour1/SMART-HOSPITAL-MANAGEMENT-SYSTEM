@@ -1,72 +1,60 @@
-
 package model.People;
+import model.Connections.ConnectPatient;
+import model.Core.Medication;
+import model.Core.Operation;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Vector;
 
 public class Patient {
-
-    // Patient ID
-    private static int nextID = 1001;
-    private final String patientID;
-
-    // Personal Information
+    private static int nextID = 0;
+    private final int patientID;
     private String name;
     private String phone;
     private String address;
     private LocalDate dateOfBirth;
-    private String emergencyContact;
     private boolean active;
-
-    // Medical Information
-    private Map<String, Double> medicalStatus = new HashMap<>();
-    private Map<String, String> medicalInfo = new HashMap<>();
-
-    // Medicines and Operations
-    private ArrayList<Medication> medicines = new ArrayList<>();
-    private ArrayList<Operation> operations = new ArrayList<>();
-
-    // Constructor
+    private Map<LocalDate , PatientHistory> history;
+    private ArrayList<Operation> operations;
+    private ArrayList<String>Errors;
     public Patient(String name, String phone, String address,
-                   LocalDate dateOfBirth, String emergencyContact) {
+                   LocalDate dateOfBirth) {
 
-        validate(name, phone, address, dateOfBirth, emergencyContact);
-
-        this.patientID = "P-" + nextID++;
-        this.name = name.trim();
+        validate(name, phone, address, dateOfBirth);
+        history = new HashMap<>();
+        this.patientID =  nextID++;
+        this.name = name;
         this.phone = phone;
-        this.address = address.trim();
+        this.address = address;
         this.dateOfBirth = dateOfBirth;
-        this.emergencyContact = emergencyContact;
         this.active = true;
+        operations = new ArrayList<>();
     }
 
-    // Validation
     private void validate(String name, String phone, String address,
-                          LocalDate dateOfBirth, String emergencyContact) {
+                          LocalDate dateOfBirth) {
 
         if (name == null || name.trim().isEmpty())
-            throw new IllegalArgumentException("Invalid patient name");
+            Errors.add("Name");
 
         if (phone == null || !phone.matches("\\d{7,15}"))
-            throw new IllegalArgumentException("Invalid phone number");
+            Errors.add("phone");
 
         if (address == null || address.trim().isEmpty())
-            throw new IllegalArgumentException("Invalid address");
+            Errors.add("Address");
 
         if (dateOfBirth == null || dateOfBirth.isAfter(LocalDate.now()))
-            throw new IllegalArgumentException("Invalid date of birth");
+            Errors.add("DateOFBirth");
 
-        if (emergencyContact == null ||
-                !emergencyContact.matches("\\d{7,15}"))
-            throw new IllegalArgumentException("Invalid emergency contact");
     }
 
     // Getters
-    public String getPatientID() {
+    public int getPatientID() {
         return patientID;
     }
 
@@ -86,36 +74,20 @@ public class Patient {
         return dateOfBirth;
     }
 
-    public String getEmergencyContact() {
-        return emergencyContact;
-    }
-
     public boolean isActive() {
         return active;
     }
 
-    public Map<String, Double> getMedicalStatus() {
-        return new HashMap<>(medicalStatus);
+    public void addOperation(Operation o){
+        if(o != null)operations.add(o);
     }
 
-    public Map<String, String> getMedicalInfo() {
-        return new HashMap<>(medicalInfo);
-    }
 
-    public ArrayList<Medication> getMedicines() {
-        return new ArrayList<>(medicines);
-    }
-
-    public ArrayList<Operation> getOperations() {
-        return new ArrayList<>(operations);
-    }
-
-    // Setters
     public void setName(String name) {
         if (name == null || name.trim().isEmpty())
             throw new IllegalArgumentException("Invalid patient name");
 
-        this.name = name.trim();
+        this.name = name;
     }
 
     public void setPhone(String phone) {
@@ -129,7 +101,7 @@ public class Patient {
         if (address == null || address.trim().isEmpty())
             throw new IllegalArgumentException("Invalid address");
 
-        this.address = address.trim();
+        this.address = address;
     }
 
     public void setDateOfBirth(LocalDate dateOfBirth) {
@@ -139,47 +111,19 @@ public class Patient {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public void setEmergencyContact(String emergencyContact) {
-        if (emergencyContact == null ||
-                !emergencyContact.matches("\\d{7,15}"))
-            throw new IllegalArgumentException("Invalid emergency contact");
-
-        this.emergencyContact = emergencyContact;
+    public void addHistory(PatientHistory h) throws IOException {
+        history.put(h.getDate(),h);
+        new ConnectPatient(Integer.toString(patientID)).write(this);
+    }
+    public ArrayList<PatientHistory> getHistory(){
+        ArrayList<PatientHistory> his = new ArrayList<>();
+        for(PatientHistory p : history.values()){
+            his.add(p);
+        }
+        return his;
     }
 
-    // Update Medical Status
-    public void updateStatus(Map<String, Double> newStatus) {
-        if (newStatus == null)
-            throw new IllegalArgumentException("Status cannot be null");
 
-        medicalStatus.putAll(newStatus);
-    }
-
-    // Update Diagnosis and Notes
-    public void updateMedicalInfo(Map<String, String> newInfo) {
-        if (newInfo == null)
-            throw new IllegalArgumentException("Medical information cannot be null");
-
-        medicalInfo.putAll(newInfo);
-    }
-
-    // Add Medicine
-    public void addMedicine(Medication medicine) {
-        if (medicine == null)
-            throw new IllegalArgumentException("Medicine cannot be null");
-
-        medicines.add(medicine);
-    }
-
-    // Add Operation
-    public void addOperation(Operation operation) {
-        if (operation == null)
-            throw new IllegalArgumentException("Operation cannot be null");
-
-        operations.add(operation);
-    }
-
-    // Activate / Deactivate
     public void activate() {
         active = true;
     }
@@ -188,8 +132,8 @@ public class Patient {
         active = false;
     }
 
-    // Calculate Age
     public int getAge() {
         return Period.between(dateOfBirth, LocalDate.now()).getYears();
     }
+
 }

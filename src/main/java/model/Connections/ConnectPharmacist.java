@@ -10,7 +10,7 @@ import java.nio.file.Path;
 
 public class ConnectPharmacist extends Connection<Pharmacist> {
     public ConnectPharmacist(String PharmacistID) throws IOException {
-        super(Path.of("data", "Patients"), PharmacistID + ".json", new TypeReference<Pharmacist>(){});
+        super(Path.of("data", "Pharmacists"), PharmacistID + ".json", new TypeReference<Pharmacist>(){});
 
     }
 
@@ -25,6 +25,6 @@ public class ConnectPharmacist extends Connection<Pharmacist> {
 
     @Override
     protected File getFolder() {
-        return new File("data/Pharmacist");
+        return new File("data/Pharmacists");
     }
 }

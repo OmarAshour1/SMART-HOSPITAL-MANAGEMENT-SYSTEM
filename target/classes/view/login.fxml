@@ -13,6 +13,7 @@
 <?import javafx.scene.shape.SVGPath?>
 
 <HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LoginController"
       prefWidth="960" prefHeight="620" styleClass="login-root" stylesheets="@../Style/Style.css">
 
     <!-- Left Brand Section -->
@@ -61,22 +62,26 @@
             <VBox spacing="16">
                 <VBox spacing="6">
                     <Label text="Username" styleClass="field-label"/>
-                    <TextField promptText="Enter your username" styleClass="login-input"/>
+                    <TextField fx:id="usernameField" promptText="Enter your username" styleClass="login-input"/>
                 </VBox>
 
                 <VBox spacing="6">
                     <Label text="Password" styleClass="field-label"/>
-                    <PasswordField promptText="Enter your password" styleClass="login-input"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter your password"
+                                   styleClass="login-input" onAction="#handleLogin"/>
                 </VBox>
 
                 <VBox spacing="6">
                     <Label text="Role" styleClass="field-label"/>
-                    <ComboBox promptText="Select your role" maxWidth="1.7976931348623157E308" styleClass="login-combo"/>
+                    <ComboBox fx:id="roleComboBox" promptText="Select your role"
+                              maxWidth="1.7976931348623157E308" styleClass="login-combo"/>
                 </VBox>
 
-                <Label styleClass="error-label" visible="false" managed="false"/>
+                <Label fx:id="errorLabel" styleClass="error-label" visible="false" managed="false" wrapText="true"/>
 
-                <Button text="Sign In to Balto →" maxWidth="1.7976931348623157E308" styleClass="btn-login-primary"/>
+                <Button fx:id="loginButton" text="Sign In to Balto →"
+                        maxWidth="1.7976931348623157E308" styleClass="btn-login-primary"
+                        onAction="#handleLogin"/>
             </VBox>
         </VBox>
     </StackPane>

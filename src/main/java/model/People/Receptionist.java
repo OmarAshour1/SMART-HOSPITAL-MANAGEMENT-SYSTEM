@@ -3,11 +3,14 @@ package model.People;
 import model.Builders.PatientBuilder;
 import model.Connections.ConnectDoctor;
 import model.Connections.ConnectPatient;
+import model.Connections.ConnectUsers;
 import model.Core.Operation;
 import model.Enums.Gender;
 import model.Enums.OperationsNames;
 import model.Enums.Permissions;
+import model.Enums.Role;
 import model.Exceptions.ValidationException;
+import model.Login.Account;
 import model.PatientsFlow.Appointment;
 import model.PatientsFlow.AppointmentManager;
 import model.PatientsFlow.DoctorQueue;
@@ -21,7 +24,10 @@ import java.util.Map;
 
 public class Receptionist extends Staff{
 
+    private int ID;
+    private static int cnt = 0;
     private AppointmentManager appointmentManager;
+
     private  static ArrayList<Permissions>permissions=new ArrayList<>(
             Arrays.asList(Permissions.Home,Permissions.PatientQueue,Permissions.Patient,Permissions.Appointments)
     );
@@ -30,11 +36,15 @@ public class Receptionist extends Staff{
         return permissions;
     }
 
-    public Receptionist(String name, Gender gender, int age, double salary, String UserName, String Password) {
+    public Receptionist(String name, Gender gender, int age, double salary, String UserName, String Password) throws IOException {
         super(name, gender, age, salary,UserName,Password);
+        ID = ++cnt;
         if(!Errors.isEmpty())
             throw new ValidationException(Errors);
         appointmentManager = new AppointmentManager();
+        Map<String , Account> accounts = new ConnectUsers().read();
+        accounts.put(UserName , new Account(Role.Receptionist , Integer.toString(ID)));
+        new ConnectUsers().write(accounts);
     }
 
     private Patient getPatientFromDatabase(int patientID) throws IOException {
@@ -43,6 +53,14 @@ public class Receptionist extends Staff{
 
     private void setPatientToDatabase(Patient p) throws IOException{
         new ConnectPatient(Integer.toString(p.getPatientID())).write(p);
+    }
+
+    public int getID() {
+        return ID;
+    }
+
+    public AppointmentManager getAppointmentManager() {
+        return appointmentManager;
     }
 
     public void createNewPatient(String name, String phone, String address,
@@ -100,5 +118,6 @@ public class Receptionist extends Staff{
         if(app != null)return app;
         return null;
     }
+
 
 }
